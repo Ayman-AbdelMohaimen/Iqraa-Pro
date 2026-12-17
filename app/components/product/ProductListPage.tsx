@@ -267,8 +267,8 @@ function CategoryHero({
             key={activeImage}
             src={activeImage}
             alt=""
-            width={520}
-            height={320}
+            width={720}
+            height={480}
             className={`iqraa-category-hero__image${media.isCustomUploaded || isPngCutoutUrl(activeImage) ? ' iqraa-category-hero__image--cutout' : ''}`}
             objectFit="contain"
             noWrapper
