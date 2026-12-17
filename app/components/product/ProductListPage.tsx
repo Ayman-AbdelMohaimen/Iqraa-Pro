@@ -41,6 +41,7 @@ import {
 } from '../../lib/catalogFilters';
 import { dispatchProductsFetched } from '../../lib/productsFetched';
 import {
+  isPngCutoutUrl,
   resolveInternalHeroBg,
   resolveInternalHeroMedia,
   resolveInternalHeroSection,
@@ -268,7 +269,7 @@ function CategoryHero({
             alt=""
             width={520}
             height={320}
-            className={`iqraa-category-hero__image${media.isCustomUploaded ? ' iqraa-category-hero__image--cutout' : ''}`}
+            className={`iqraa-category-hero__image${media.isCustomUploaded || isPngCutoutUrl(activeImage) ? ' iqraa-category-hero__image--cutout' : ''}`}
             objectFit="contain"
             noWrapper
           />

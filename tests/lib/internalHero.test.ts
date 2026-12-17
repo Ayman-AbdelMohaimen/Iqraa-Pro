@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_BUSINESS_HERO_IMAGE,
   DEFAULT_INTERNAL_HERO_IMAGE,
+  isPngCutoutUrl,
   resolveInternalHeroBg,
   resolveInternalHeroMedia,
   resolveInternalHeroSection,
@@ -94,6 +95,8 @@ describe('resolveInternalHeroMedia', () => {
       section: 'default',
     });
     expect(catalogFallback.primaryImage).toBe(DEFAULT_INTERNAL_HERO_IMAGE);
+    expect(isPngCutoutUrl(DEFAULT_BUSINESS_HERO_IMAGE)).toBe(true);
+    expect(isPngCutoutUrl(DEFAULT_INTERNAL_HERO_IMAGE)).toBe(false);
   });
 
   it('collects unique uploaded images for auto-rotation starting with current section', () => {

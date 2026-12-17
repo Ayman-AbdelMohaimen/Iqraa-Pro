@@ -6,6 +6,7 @@ import { BOOX_DEVICES } from '../../lib/booxCatalog';
 import { isEnglishLocale } from '../../lib/i18nHelpers';
 import {
   DEFAULT_BUSINESS_HERO_IMAGE,
+  isPngCutoutUrl,
   resolveInternalHeroBg,
   resolveInternalHeroMedia,
 } from '../../lib/internalHero';
@@ -210,7 +211,7 @@ export const BusinessPage = memo(function BusinessPage() {
               <img
                 src={heroMedia.primaryImage}
                 alt="حلول المؤسسات منصة اقرأ"
-                className={`business-hero__img${heroMedia.isCustomUploaded ? ' business-hero__img--cutout' : ''}`}
+                className={`business-hero__img${heroMedia.isCustomUploaded || isPngCutoutUrl(heroMedia.primaryImage) ? ' business-hero__img--cutout' : ''}`}
                 loading="eager"
               />
             </div>

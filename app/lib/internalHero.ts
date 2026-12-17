@@ -14,7 +14,12 @@ export type InternalHeroBgStyle = 'lavender' | 'white' | 'purple-deep' | 'custom
 export const DEFAULT_INTERNAL_HERO_IMAGE =
   'https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp';
 
-export const DEFAULT_BUSINESS_HERO_IMAGE = '/banners/hero-02.jpg';
+export const DEFAULT_BUSINESS_HERO_IMAGE = '/banners/Code_Generated_Image.png';
+
+/** Detect transparent PNG cutout assets by URL extension. */
+export function isPngCutoutUrl(url?: string | null): boolean {
+  return Boolean(url && /\.png(\?|#|$)/i.test(url));
+}
 
 const SECTION_IMAGE_SETTING_KEYS: Record<InternalHeroSection, string> = {
   default: 'internal_hero_default_image',
