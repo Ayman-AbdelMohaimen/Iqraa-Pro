@@ -10,6 +10,45 @@
   .business-hero {
     @apply bg-gradient-to-b from-white to-iqraa-ivory py-12 lg:py-16 border-b border-iqraa-lavender;
 
+    &--white {
+      @apply bg-white;
+      background-image: none;
+    }
+
+    &--purple-deep {
+      background: linear-gradient(135deg, #570257 0%, #8b1f8b 100%);
+      border-bottom-color: #6b146b;
+    }
+
+    &--dark {
+      .business-hero__eyebrow {
+        background: rgba(255, 255, 255, 0.16);
+        color: #f7f0f9;
+      }
+      .business-hero__title {
+        color: #ffffff;
+      }
+      .business-hero__desc {
+        color: rgba(255, 255, 255, 0.88);
+      }
+      .btn-primary-b2b {
+        background: #ffffff;
+        color: var(--iqraa-deep);
+        &:hover {
+          background: #f7f0f9;
+        }
+      }
+      .btn-outline-b2b {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.6);
+        color: #ffffff;
+        &:hover {
+          background: rgba(255, 255, 255, 0.22);
+          border-color: #ffffff;
+        }
+      }
+    }
+
     &__container {
       @extend %salla-container;
       @apply flex flex-col-reverse lg:flex-row items-center gap-8 lg:gap-14;
@@ -41,6 +80,11 @@
       img {
         @apply w-full h-auto rounded-2xl shadow-xl border border-gray-200/80 object-cover;
         max-height: 380px;
+
+        &.business-hero__img--cutout {
+          @apply rounded-none shadow-none border-0 object-contain bg-transparent;
+          filter: drop-shadow(0 16px 30px rgba(59, 6, 59, 0.2));
+        }
       }
     }
   }

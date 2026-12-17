@@ -474,6 +474,194 @@
       "required": false,
       "value": false,
       "selected": false
+    },
+    {
+      "type": "static",
+      "id": "static-line7",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label8",
+      "value": "<div class='rounded-lg' style='background-color: #570257; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'>خيارات بانرات الصفحات الداخلية</h6></div>",
+      "variant": "h6"
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض الصورة الجانبية في بانر الصفحات الداخلية",
+      "description": "إظهار أو إخفاء الصورة المصممة داخل بانر صفحات الأقسام وأحدث المنتجات والبحث.",
+      "id": "internal_hero_show_image",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-play",
+      "label": "تبديل تلقائي لصور البانرات المرفوعة",
+      "description": "عند التفعيل وتوفّر أكثر من صورة مرفوعة، يتم التبديل التلقائي بينها بسلاسة في الصفحات التي لا تملك صورة تصنيف خاصة.",
+      "id": "internal_hero_auto_rotate",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false
+    },
+    {
+      "id": "internal_hero_bg_style",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-color-palette",
+      "label": "نمط خلفية بانرات الصفحات الداخلية",
+      "description": "تغيير مظهر الخلفية خلف الصور الشفافة (PNG) في صفحات الأقسام والمنتجات وحلول الأعمال.",
+      "source": "Manual",
+      "required": false,
+      "selected": [
+        {
+          "label": "تدرج أرجواني ناعم (الافتراضي)",
+          "value": "lavender",
+          "key": "internal-hero-bg-lavender"
+        }
+      ],
+      "options": [
+        {
+          "label": "تدرج أرجواني ناعم (الافتراضي)",
+          "value": "lavender",
+          "key": "internal-hero-bg-lavender"
+        },
+        {
+          "label": "خلفية بيضاء نظيفة",
+          "value": "white",
+          "key": "internal-hero-bg-white"
+        },
+        {
+          "label": "بنفسجي داكن فاخر",
+          "value": "purple-deep",
+          "key": "internal-hero-bg-purple-deep"
+        },
+        {
+          "label": "لون مخصص",
+          "value": "custom",
+          "key": "internal-hero-bg-custom"
+        }
+      ]
+    },
+    {
+      "type": "string",
+      "icon": "sicon-color-palette",
+      "label": "لون خلفية البانر المخصص",
+      "id": "internal_hero_bg_color",
+      "format": "color",
+      "required": false,
+      "value": "#f7f0f9",
+      "description": "يُطبَّق عند اختيار «لون مخصص» في نمط خلفية البانرات أعلاه."
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "label": "صورة البانر الافتراضية (أحدث المنتجات والبحث)",
+      "id": "internal_hero_default_image",
+      "format": "image",
+      "required": false,
+      "value": null,
+      "placeholder": null,
+      "description": "تظهر في صفحات أحدث المنتجات والبحث وأي قسم بدون صورة مخصصة. يُفضّل PNG بخلفية شفافة بدون نصوص (1200×800 بكسل).",
+      "settings": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "label": "صورة بانر قسم أجهزة القراءة والكتابة",
+      "id": "internal_hero_devices_image",
+      "format": "image",
+      "required": false,
+      "value": null,
+      "placeholder": null,
+      "description": "يُفضّل PNG بخلفية شفافة بدون نصوص (1200×800 بكسل). تأخذ صورة التصنيف في لوحة سلة الأولوية إن وُجدت.",
+      "settings": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "label": "صورة بانر قسم الحافظات والأغطية",
+      "id": "internal_hero_cases_image",
+      "format": "image",
+      "required": false,
+      "value": null,
+      "placeholder": null,
+      "description": "يُفضّل PNG بخلفية شفافة بدون نصوص (1200×800 بكسل).",
+      "settings": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "label": "صورة بانر قسم الأقلام والملحقات",
+      "id": "internal_hero_stylus_image",
+      "format": "image",
+      "required": false,
+      "value": null,
+      "placeholder": null,
+      "description": "يُفضّل PNG بخلفية شفافة بدون نصوص (1200×800 بكسل).",
+      "settings": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "label": "صورة بانر قسم الباقات والعروض",
+      "id": "internal_hero_bundles_image",
+      "format": "image",
+      "required": false,
+      "value": null,
+      "placeholder": null,
+      "description": "تظهر في صفحة العروض أو تصنيف الباقات. يُفضّل PNG بخلفية شفافة بدون نصوص (1200×800 بكسل).",
+      "settings": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "label": "صورة بانر قسم أجهزة فحص المصنع (Open Box)",
+      "id": "internal_hero_openbox_image",
+      "format": "image",
+      "required": false,
+      "value": null,
+      "placeholder": null,
+      "description": "يُفضّل PNG بخلفية شفافة بدون نصوص (1200×800 بكسل).",
+      "settings": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "label": "صورة بانر صفحة حلول الأعمال (/business)",
+      "id": "internal_hero_business_image",
+      "format": "image",
+      "required": false,
+      "value": null,
+      "placeholder": null,
+      "description": "تستبدل صورة البانر في صفحة حلول الأعمال. يُفضّل PNG بخلفية شفافة (1200×800 بكسل).",
+      "settings": {
+        "width": 1200,
+        "height": 800
+      }
     }
   ],
   "components": [

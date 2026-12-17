@@ -4,6 +4,11 @@ import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { BOOX_DEVICES } from '../../lib/booxCatalog';
 import { isEnglishLocale } from '../../lib/i18nHelpers';
+import {
+  DEFAULT_BUSINESS_HERO_IMAGE,
+  resolveInternalHeroBg,
+  resolveInternalHeroMedia,
+} from '../../lib/internalHero';
 
 interface SectorDevice {
   name: string;
@@ -93,7 +98,14 @@ const SAUDI_CITIES = [
 export const BusinessPage = memo(function BusinessPage() {
   const { t, locale } = useTranslation();
   const isEn = isEnglishLocale(locale);
-  const { store } = useTwilight();
+  const { store, theme } = useTwilight();
+  const themeSettings = theme?.settings as Record<string, unknown> | undefined;
+  const heroMedia = resolveInternalHeroMedia({
+    settings: themeSettings,
+    section: 'business',
+    fallbackImage: DEFAULT_BUSINESS_HERO_IMAGE,
+  });
+  const heroBg = resolveInternalHeroBg(themeSettings);
   const [activeTab, setActiveTab] = useState<'schools' | 'universities' | 'centers' | 'companies'>('schools');
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
@@ -158,7 +170,20 @@ export const BusinessPage = memo(function BusinessPage() {
   return (
     <div className="iqraa-business-page">
       {/* 1. Hero Section */}
-      <section className="business-hero">
+      <section
+        className={[
+          'business-hero',
+          `business-hero--${heroBg.style}`,
+          heroBg.isDark ? 'business-hero--dark' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+        style={
+          heroBg.style === 'custom' && heroBg.customColor
+            ? { background: heroBg.customColor }
+            : undefined
+        }
+      >
         <div className="business-hero__container">
           <div className="business-hero__content">
             <span className="business-hero__eyebrow">Business Solutions</span>
@@ -180,14 +205,16 @@ export const BusinessPage = memo(function BusinessPage() {
               </a>
             </div>
           </div>
-          <div className="business-hero__media">
-            <img
-              src="/banners/hero-02.jpg"
-              alt="حلول المؤسسات منصة اقرأ"
-              className="business-hero__img"
-              loading="eager"
-            />
-          </div>
+          {heroMedia.showImage && (
+            <div className="business-hero__media">
+              <img
+                src={heroMedia.primaryImage}
+                alt="حلول المؤسسات منصة اقرأ"
+                className={`business-hero__img${heroMedia.isCustomUploaded ? ' business-hero__img--cutout' : ''}`}
+                loading="eager"
+              />
+            </div>
+          )}
         </div>
       </section>
 

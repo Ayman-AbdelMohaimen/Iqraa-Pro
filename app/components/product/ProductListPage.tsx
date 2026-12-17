@@ -41,6 +41,12 @@ import {
 } from '../../lib/catalogFilters';
 import { dispatchProductsFetched } from '../../lib/productsFetched';
 import {
+  resolveInternalHeroBg,
+  resolveInternalHeroMedia,
+  resolveInternalHeroSection,
+  type InternalHeroSection,
+} from '../../lib/internalHero';
+import {
   ChevronDownIcon,
   DashboardSquare01Icon,
   FilterHorizontalIcon,
@@ -158,18 +164,58 @@ function CategoryHero({
   title,
   description,
   image,
+  section,
 }: {
   title: string;
   description?: string;
   image?: string;
+  section: InternalHeroSection;
 }) {
   const { t } = useTranslation();
-  const heroImage =
-    image ||
-    'https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp';
+  const { theme } = useTwilight();
+  const themeSettings = theme?.settings as Record<string, unknown> | undefined;
+
+  const media = useMemo(
+    () =>
+      resolveInternalHeroMedia({
+        settings: themeSettings,
+        section,
+        categoryImage: image,
+      }),
+    [themeSettings, section, image]
+  );
+
+  const bg = useMemo(() => resolveInternalHeroBg(themeSettings), [themeSettings]);
+
+  const [rotationIdx, setRotationIdx] = useState(0);
+
+  useEffect(() => {
+    setRotationIdx(0);
+  }, [media.primaryImage, media.rotationPool.length]);
+
+  useEffect(() => {
+    if (!media.autoRotate || media.rotationPool.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setRotationIdx((prev) => (prev + 1) % media.rotationPool.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [media.autoRotate, media.rotationPool.length]);
+
+  const activeImage = media.rotationPool[rotationIdx % media.rotationPool.length] || media.primaryImage;
+  const heroClasses = [
+    'iqraa-category-hero',
+    `iqraa-category-hero--${bg.style}`,
+    bg.isDark ? 'iqraa-category-hero--dark' : '',
+    !media.showImage ? 'iqraa-category-hero--text-only' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <section className="iqraa-category-hero">
+    <section
+      className={heroClasses}
+      style={bg.style === 'custom' && bg.customColor ? { background: bg.customColor } : undefined}
+    >
       <div className="iqraa-category-hero__content">
         <p className="iqraa-category-hero__eyebrow">
           {t('pages.categories.eyebrow', 'تصفح المجموعة')}
@@ -214,17 +260,20 @@ function CategoryHero({
         </div>
       </div>
 
-      <div className="iqraa-category-hero__media" aria-hidden="true">
-        <Image
-          src={heroImage}
-          alt=""
-          width={520}
-          height={320}
-          className="iqraa-category-hero__image"
-          objectFit="contain"
-          noWrapper
-        />
-      </div>
+      {media.showImage && (
+        <div className="iqraa-category-hero__media" aria-hidden="true">
+          <Image
+            key={activeImage}
+            src={activeImage}
+            alt=""
+            width={520}
+            height={320}
+            className={`iqraa-category-hero__image${media.isCustomUploaded ? ' iqraa-category-hero__image--cutout' : ''}`}
+            objectFit="contain"
+            noWrapper
+          />
+        </div>
+      )}
     </section>
   );
 }
@@ -724,6 +773,12 @@ export function ProductListPage({
           title={page.title || t('common.titles.products', 'المنتجات')}
           description={(source.entity as { description?: string } | undefined)?.description}
           image={(source.entity as { image?: string; banner?: string } | undefined)?.image}
+          section={resolveInternalHeroSection({
+            filterSection: fallbackSpec.section,
+            sourceType: source.type,
+            title: page.title,
+            pathname: location.pathname,
+          })}
         />
       )}
 
