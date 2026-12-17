@@ -3,6 +3,9 @@ import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useMoney } from '@salla.sa/twilight-theme-engine/hooks/useMoney';
 import { useScrollLock } from '../../hooks/useScrollLock';
+import { buildCartDeepLink } from '../../lib/cartDeepLink';
+import { buildWhatsappHref } from '../../lib/whatsappConcierge';
+import { isEnglishLocale } from '../../lib/i18nHelpers';
 import {
   BOOX_DEVICES,
   recommendBooxDevice,
@@ -222,6 +225,19 @@ function HelpChooseDialog({ onClose }: { onClose: () => void }) {
     .slice(0, 2)
     .map((d) => d.id);
   const compareHref = `/compare?devices=${encodeURIComponent([recommended.id, ...peerIds].join(','))}`;
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  const directCartPath = recommended.productId
+    ? buildCartDeepLink([recommended.productId], { locale })
+    : recommended.url;
+  const absoluteShareUrl = recommended.productId
+    ? buildCartDeepLink([recommended.productId], { locale, origin })
+    : `${origin}${recommended.url}`;
+  const waShareHref = buildWhatsappHref(
+    null,
+    isEnglishLocale(locale)
+      ? `Hello Iqraa, my quiz recommended: ${recommended.name}\nQuick link: ${absoluteShareUrl}`
+      : `مرحباً منصة اقرأ، رشحت لي أداة الاختيار جهاز: ${recommended.name}\nرابط الطلب المباشر: ${absoluteShareUrl}`
+  );
 
   const renderCheckBadge = (selected: boolean) =>
     selected ? (
@@ -503,6 +519,15 @@ function HelpChooseDialog({ onClose }: { onClose: () => void }) {
                 <i className="sicon-shopping-bag" aria-hidden="true" />
                 <span>{t('pages.help_choose.view_device', 'عرض الجهاز')}</span>
               </Link>
+              {recommended.productId && (
+                <Link
+                  to={directCartPath}
+                  className="iqraa-wizard-btn iqraa-wizard-btn--outline-primary"
+                  onClick={() => setOpen(false)}
+                >
+                  <span>{t('pages.products.add_to_cart', 'أضف للسلة')}</span>
+                </Link>
+              )}
               <Link
                 to={compareHref}
                 className="iqraa-wizard-btn iqraa-wizard-btn--outline-primary"
@@ -510,6 +535,14 @@ function HelpChooseDialog({ onClose }: { onClose: () => void }) {
               >
                 <span>{t('pages.help_choose.compare_others', 'مقارنة مع أجهزة أخرى')}</span>
               </Link>
+              <a
+                href={waShareHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="iqraa-wizard-btn iqraa-wizard-btn--outline"
+              >
+                <span>{t('pages.help_choose.send_whatsapp', 'إرسال عبر واتساب')}</span>
+              </a>
               <button
                 type="button"
                 className="iqraa-wizard-btn iqraa-wizard-btn--outline"

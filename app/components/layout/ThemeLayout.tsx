@@ -10,6 +10,7 @@ import { Footer } from './Footer';
 import { Header } from './Header';
 import { ImportantLinksSheet } from './ImportantLinksSheet';
 import { HelpChooseModal } from '../common/HelpChooseModal';
+import { WhatsAppConcierge } from '../common/WhatsAppConcierge';
 import { MobileAccountSheet } from './MobileAccountSheet';
 import { MobileBottomBar } from './MobileBottomBar';
 import { MobilePageTitleBar } from './MobilePageTitleBar';
@@ -210,6 +211,8 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
       <ImportantLinksSheet open={importantLinksOpen} onClose={() => setImportantLinksOpen(false)} />
 
       <HelpChooseModal />
+
+      <WhatsAppConcierge />
 
       <GlobalModals />
     </>

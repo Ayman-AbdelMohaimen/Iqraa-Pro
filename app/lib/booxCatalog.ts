@@ -410,3 +410,81 @@ export function recommendBooxDevice(
 
   return localizeBooxDevice(best, locale);
 }
+
+export interface ProductLike {
+  id?: number | string;
+  name?: string;
+  category?: { name?: string | null } | null;
+  tags?: Array<{ name?: string | null } | null> | null;
+}
+
+const ACCESSORY_PATTERN =
+  /(حافظة|حافظات|غلاف|أغطية|غطاء|قلم|أقلام|رؤوس|نيب|واقي|حماية|لوحة مفاتيح|كيبورد|تحكم|ريموت|شاحن|كابل|كيبل|حامل|ملحق|إكسسوار|اكسسوار|\bcase\b|\bcases\b|\bcover\b|\bcovers\b|\bsleeve\b|\bstylus\b|\bpen\b|\bnib\b|\bnibs\b|\btips\b|\bprotector\b|\bkeyboard\b|\bremote\b|\bcontroller\b|\bcable\b|\bcharger\b|\bstand\b|\baccessor)/i;
+
+const OPEN_BOX_PATTERN =
+  /(مفتوح(?:ة)?\s*الصندوق|فحص\s*المصنع|شبه\s*جديد(?:ة)?|open[\s-]?box|refurbished)/i;
+
+function productHaystack(product?: ProductLike | null): string {
+  if (!product) return '';
+  return [
+    product.category?.name,
+    product.name,
+    ...(product.tags?.map((tag) => tag?.name) ?? []),
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
+/** True when a product is an accessory (cover, stylus, nib, cable, keyboard) rather than a tablet/e-reader. */
+export function isAccessoryProduct(product?: ProductLike | null): boolean {
+  return ACCESSORY_PATTERN.test(productHaystack(product));
+}
+
+/** True when a product is a store-inspected Open-Box / Refurbished unit. */
+export function isOpenBoxProduct(product?: ProductLike | null): boolean {
+  return OPEN_BOX_PATTERN.test(productHaystack(product));
+}
+
+export type BooxSeriesKey = 'palma' | 'go7' | 'go10' | 'note' | 'tab' | 'generic';
+
+export interface ProductCompatibility {
+  isAccessory: boolean;
+  isOpenBox: boolean;
+  series: BooxSeriesKey;
+  supportsStylus: boolean;
+  isColor: boolean;
+  isCompact: boolean;
+}
+
+/**
+ * Resolves device series, stylus compatibility, display type, and open-box state
+ * so bundles and usage-limit cards never recommend incompatible accessories.
+ */
+export function resolveProductCompatibility(product?: ProductLike | null): ProductCompatibility {
+  const haystack = productHaystack(product);
+  const name = product?.name ?? '';
+  const isAccessory = isAccessoryProduct(product);
+  const isOpenBox = isOpenBoxProduct(product);
+
+  let series: BooxSeriesKey = 'generic';
+  if (/palma/i.test(name)) series = 'palma';
+  else if (/\bgo\s*7\b|\bgo\s*6\b|\bpage\b|\bpoke/i.test(name)) series = 'go7';
+  else if (/\bgo\s*10\.3\b/i.test(name)) series = 'go10';
+  else if (/\bnote\b/i.test(name)) series = 'note';
+  else if (/\btab\b/i.test(name)) series = 'tab';
+
+  const supportsStylus =
+    !isAccessory && series !== 'palma' && series !== 'go7';
+  const isColor = /color|kaleido|\bc\b|ملون/i.test(haystack);
+  const isCompact = series === 'palma' || series === 'go7';
+
+  return {
+    isAccessory,
+    isOpenBox,
+    series,
+    supportsStylus,
+    isColor,
+    isCompact,
+  };
+}
+

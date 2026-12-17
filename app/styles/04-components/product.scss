@@ -1549,3 +1549,19 @@ salla-bought-together:empty {
   color: var(--iqraa-primary);
   &:hover { background: var(--iqraa-lavender-soft); text-decoration: none; }
 }
+
+.product-openbox-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid #d9c5e6;
+  background: #f5ecfa;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--iqraa-deep);
+}
+
+[data-open-box='true'] .s-product-card-entry {
+  border-color: #d9c5e6;
+}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { SallaConditionalOffer } from '@salla.sa/twilight-components-react/conditional-offer';
 import { SallaOffer } from '@salla.sa/twilight-components-react/offer';
@@ -11,6 +11,7 @@ import { CartSkeleton } from '@salla.sa/twilight-theme-engine/skeleton';
 import { loyalty } from '@salla.sa/twilight-theme-engine/api/loyalty';
 import { cart } from '@salla.sa/twilight-theme-engine/api/cart';
 import type { CartPageProps } from '@salla.sa/twilight-theme-engine/routes/cart';
+import { parseCartDeepLink } from '../../lib/cartDeepLink';
 import { CartItem } from './CartItem';
 
 /** Whether a failed request was answered 404 (the engine's API client throws ky's `HTTPError`). */
@@ -31,6 +32,8 @@ function CartPageContent({ page }: CartPageProps) {
   const { store } = useTwilight();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const [deepLinkState, setDeepLinkState] = useState<'idle' | 'applying' | 'done' | 'error'>('idle');
+  const appliedDeepLinkRef = useRef<string | null>(null);
   // Tells the SDK this is the cart page on a direct load, so `<salla-product-options>`
   // pre-checks each item's selected option.
   usePageConfig(page);
@@ -63,6 +66,68 @@ function CartPageContent({ page }: CartPageProps) {
     };
   }, [refetchCart]);
 
+  // Direct Deep-Link (`/cart?add=484563874,799663912&coupon=IQRAA7&checkout=1`):
+  // Adds bundled items from WhatsApp / AI Sales Concierge links once per query string.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const search = window.location.search;
+    const parsed = parseCartDeepLink(search);
+    if (!parsed.items.length) return;
+
+    const storageKey = `iqraa-cart-deeplink:${search}`;
+    if (appliedDeepLinkRef.current === search) return;
+    try {
+      if (window.sessionStorage?.getItem(storageKey) === 'done') return;
+    } catch {
+      /* ignore private-mode storage errors */
+    }
+
+    const cartApi = window.salla?.cart as
+      | {
+          addItem?: (payload: { id: number; quantity: number }) => Promise<unknown>;
+          addCoupon?: (code: string) => Promise<unknown>;
+          submit?: () => Promise<unknown>;
+        }
+      | undefined;
+
+    if (!cartApi?.addItem) return;
+
+    appliedDeepLinkRef.current = search;
+    let cancelled = false;
+    setDeepLinkState('applying');
+
+    (async () => {
+      try {
+        for (const item of parsed.items) {
+          if (cancelled) return;
+          await cartApi.addItem?.({ id: item.id, quantity: item.quantity });
+        }
+        if (parsed.coupon && cartApi.addCoupon) {
+          await cartApi.addCoupon(parsed.coupon).catch(() => undefined);
+        }
+        try {
+          window.sessionStorage?.setItem(storageKey, 'done');
+        } catch {
+          /* ignore */
+        }
+        if (!cancelled) {
+          setDeepLinkState('done');
+          await cartIdQuery.refetch();
+          refetchCart();
+          if (parsed.checkout && cartApi.submit) {
+            await cartApi.submit().catch(() => undefined);
+          }
+        }
+      } catch {
+        if (!cancelled) setDeepLinkState('error');
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [cartIdQuery, refetchCart]);
+
   // The SDK's cart id names a cart the API no longer has (`cart/<id>` answered 404).
   const cartGone = isNotFound(cartQuery.error);
 
@@ -79,6 +144,24 @@ function CartPageContent({ page }: CartPageProps) {
   const failed = cartIdQuery.isError || (cartQuery.isError && !cartGone);
   // The SDK knew of no cart, or the API no longer has it.
   const noCart = (cartIdQuery.isSuccess && cartId == null) || cartGone;
+
+  const deepLinkBanner =
+    deepLinkState === 'idle' ? null : (
+      <div
+        role="status"
+        className={`my-4 rounded-xl border px-4 py-3 text-sm font-semibold ${
+          deepLinkState === 'error'
+            ? 'border-rose-200 bg-rose-50 text-rose-800'
+            : 'border-[#dcc9e6] bg-[#faf7fc] text-[#2b1233]'
+        }`}
+      >
+        {deepLinkState === 'applying'
+          ? t('pages.cart.deeplink_applying', 'جاري إضافة المنتجات إلى سلتك...')
+          : deepLinkState === 'done'
+            ? t('pages.cart.deeplink_done', 'تمت إضافة الباقة إلى السلة بنجاح.')
+            : t('pages.cart.deeplink_error', 'تعذر إضافة بعض المنتجات تلقائياً، يرجى المحاولة مرة أخرى.')}
+      </div>
+    );
 
   if (failed) {
     return (
@@ -111,6 +194,7 @@ function CartPageContent({ page }: CartPageProps) {
     return (
       <div className="container">
         <Breadcrumb page={page} />
+        {deepLinkBanner}
         <NoContent
           icon="sicon-shopping-bag"
           message={t('pages.cart.empty_cart', 'Your cart is empty')}
@@ -127,6 +211,7 @@ function CartPageContent({ page }: CartPageProps) {
       <SeoCartWidget cart={cartData} />
 
       <Breadcrumb page={page} />
+      {deepLinkBanner}
       <h1 className="sr-only">{t('common.titles.cart', 'Cart')}</h1>
       <SallaConditionalOffer />
 

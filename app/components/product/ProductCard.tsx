@@ -4,6 +4,7 @@ import { ProductCard as EngineProductCard } from '@salla.sa/twilight-theme-engin
 import { useWishlist } from '@salla.sa/twilight-theme-engine/hooks/useWishlist';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { registerNativeBookingHook } from '../../lib/nativeBooking';
+import { isOpenBoxProduct } from '../../lib/booxCatalog';
 import { withImageFallback } from '../../lib/productImage';
 import { WishlistHeartButton } from './WishlistHeartButton';
 
@@ -40,6 +41,7 @@ export function ProductCard(props: ProductCardProps) {
     () => withImageFallback(props.product),
     [props.product]
   );
+  const openBox = useMemo(() => isOpenBoxProduct(props.product), [props.product]);
 
   useEffect(() => {
     registerNativeBookingHook();
@@ -75,6 +77,7 @@ export function ProductCard(props: ProductCardProps) {
       ref={ref}
       style={{ display: 'contents' }}
       data-image-placeholder={isPlaceholder ? 'true' : undefined}
+      data-open-box={openBox ? 'true' : undefined}
     >
       <EngineProductCard {...props} product={product} />
       {footerEl &&

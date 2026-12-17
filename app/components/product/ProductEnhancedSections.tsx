@@ -2,6 +2,7 @@ import { memo, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } 
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { youtubeFacades } from '../../lib/descriptionVideos';
+import { resolveProductCompatibility } from '../../lib/booxCatalog';
 import { ProductMetadata } from './ProductMetadata';
 
 export interface ProductEnhancedSectionsProps {
@@ -24,20 +25,6 @@ function lazyIframes(html: string): string {
   );
 }
 
-const ACCESSORY_PATTERN =
-  /(حافظة|حافظات|غلاف|أغطية|غطاء|قلم|أقلام|رؤوس|نيب|واقي|حماية|لوحة مفاتيح|كيبورد|تحكم|ريموت|شاحن|كابل|كيبل|حامل|ملحق|إكسسوار|اكسسوار|\bcase\b|\bcases\b|\bcover\b|\bcovers\b|\bsleeve\b|\bstylus\b|\bpen\b|\bnib\b|\bnibs\b|\btips\b|\bprotector\b|\bkeyboard\b|\bremote\b|\bcontroller\b|\bcable\b|\bcharger\b|\bstand\b|\baccessor)/i;
-
-function isAccessoryProduct(product: Product): boolean {
-  const haystack = [
-    product.category?.name,
-    product.name,
-    ...(product.tags?.map((tag) => tag.name) ?? []),
-  ]
-    .filter(Boolean)
-    .join(' ');
-  return ACCESSORY_PATTERN.test(haystack);
-}
-
 export const ProductEnhancedSections = memo(function ProductEnhancedSections({
   product,
   reviewCount = 0,
@@ -50,6 +37,8 @@ export const ProductEnhancedSections = memo(function ProductEnhancedSections({
   const [playingVideos, setPlayingVideos] = useState<ReadonlySet<number>>(() => new Set());
 
   const totalReviews = product.rating?.count ?? reviewCount;
+  const compat = useMemo(() => resolveProductCompatibility(product), [product]);
+  const isAccessory = compat.isAccessory;
 
   const tabs = useMemo(
     () => [
@@ -102,8 +91,6 @@ export const ProductEnhancedSections = memo(function ProductEnhancedSections({
     setPlayingVideos((current) => new Set(current).add(index));
   };
 
-  const isAccessory = useMemo(() => isAccessoryProduct(product), [product]);
-
   const audienceList = isAccessory
     ? [
         t(
@@ -128,6 +115,39 @@ export const ProductEnhancedSections = memo(function ProductEnhancedSections({
         t('pages.product.audience.professionals', 'المهنيون والمدراء الذين يدونون الملاحظات اليومية'),
         t('pages.product.audience.readers', 'محبو القراءة والمحتوى الرقمي الطويل'),
         t('pages.product.audience.focused', 'من يبحث عن جهاز متكامل للقراءة والكتابة والإنتاجية'),
+      ];
+
+  const limitsList = isAccessory
+    ? [
+        t(
+          'pages.product.limits.accessory_model',
+          'تحقق من مطابقة الموديل بدقة قبل الطلب لضمان ثبات الغطاء أو عمل القلم.'
+        ),
+      ]
+    : [
+        compat.isCompact
+          ? t(
+              'pages.product.limits.compact',
+              'الشاشة المدمجة ممتازة للكتب والروايات، لكنها ليست الخيار الأنسب لقراءة ملفات PDF الكبيرة بحجم A4 بدون تكبير.'
+            )
+          : t(
+              'pages.product.limits.eink_video',
+              'شاشة الحبر الإلكتروني مخصصة للقراءة والكتابة والتركيز وليست موجهة لمشاهدة الفيديو السريع أو الألعاب.'
+            ),
+        compat.supportsStylus
+          ? compat.isColor
+            ? t(
+                'pages.product.limits.color',
+                'الشاشة الملونة مثالية للمحتوى التعليمي والمخططات، بينما توفر الشاشات الأحادية تبايناً أعلى للنصوص الطويلة.'
+              )
+            : t(
+                'pages.product.limits.mono',
+                'الشاشة الأحادية تعطيك أعلى وضوح للنص والملفات، ولا تعرض المحتوى بالألوان.'
+              )
+          : t(
+              'pages.product.limits.no_stylus',
+              'هذا الموديل مخصص للقراءة والتنقل ولا يدعم الكتابة بالقلم — لتدوين الملاحظات اختر سلسلة Note أو Go 10.3.'
+            ),
       ];
 
   const faqItems = isAccessory
@@ -278,7 +298,9 @@ export const ProductEnhancedSections = memo(function ProductEnhancedSections({
 
             <div className="pdp-overview__grid">
               <div className="pdp-overview__card">
-                <h3 className="pdp-section-title">{t('pages.product.audience_title', 'مناسب لمن؟')}</h3>
+                <h3 className="pdp-section-title">
+                  {t('pages.product.audience_title', 'هل يناسبك هذا الجهاز؟')}
+                </h3>
                 <ul className="pdp-check-list">
                   {audienceList.map((item) => (
                     <li key={item}>
@@ -289,6 +311,20 @@ export const ProductEnhancedSections = memo(function ProductEnhancedSections({
                     </li>
                   ))}
                 </ul>
+
+                <div className="pdp-limits-box">
+                  <h4 className="pdp-limits-box__title">
+                    {t('pages.product.limits_title', 'حدود الاستخدام — متى تختار غيره؟')}
+                  </h4>
+                  <ul className="pdp-limits-list">
+                    {limitsList.map((item) => (
+                      <li key={item}>
+                        <span className="pdp-limits-list__icon" aria-hidden="true">!</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
               <div className="pdp-overview__card pdp-overview__card--media">

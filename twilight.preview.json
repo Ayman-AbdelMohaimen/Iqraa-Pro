@@ -303,6 +303,19 @@
       }
     },
     {
+      "id": "b-bundles-preview",
+      "path": "bundles",
+      "fields": {
+        "key": "c84e1f19-2b4a-4e3d-8f92-5b1a3d4e6c88",
+        "title": "الباقات",
+        "en": {
+          "title": "Bundles"
+        },
+        "display_all_url": "/offers",
+        "position": 3
+      }
+    },
+    {
       "id": "b-7d9c0f72432b",
       "path": "custom-testimonials",
       "fields": {

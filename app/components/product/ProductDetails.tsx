@@ -11,6 +11,7 @@ import { SallaRatingStars } from '@salla.sa/twilight-components-react/rating-sta
 import { SallaSocialShare } from '@salla.sa/twilight-components-react/social-share';
 import { SallaInstallment } from '@salla.sa/twilight-components-react/installment';
 import { SallaPayments } from '@salla.sa/twilight-components-react/payments';
+import { isOpenBoxProduct } from '../../lib/booxCatalog';
 import { ProductMetadata } from './ProductMetadata';
 import { WishlistHeartButton } from './WishlistHeartButton';
 
@@ -43,6 +44,7 @@ export function ProductDetails({
 }: ProductDetailsProps) {
   const { t } = useTranslation();
   const inStock = !product.is_out_of_stock && product.is_available !== false && product.status !== 'out';
+  const isOpenBox = isOpenBoxProduct(product);
 
   // Context for all product hooks - contains product data
   const productHookContext = { product };
@@ -51,9 +53,18 @@ export function ProductDetails({
     <>
       <HookSlot name={HookName.PRODUCT_DESCRIPTION_START} context={productHookContext} />
 
-      {product.brand?.name && (
-        <div className="product-brand-pill">
-          <span>{product.brand.name}</span>
+      {(product.brand?.name || isOpenBox) && (
+        <div className="flex flex-wrap items-center gap-2">
+          {product.brand?.name && (
+            <div className="product-brand-pill">
+              <span>{product.brand.name}</span>
+            </div>
+          )}
+          {isOpenBox && (
+            <div className="product-openbox-pill">
+              <span>{t('pages.product.open_box_badge', 'فحص المصنع • ضمان كامل')}</span>
+            </div>
+          )}
         </div>
       )}
 
