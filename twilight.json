@@ -591,6 +591,36 @@
     {
       "type": "string",
       "icon": "sicon-image",
+      "label": "صورة بانر قسم القارئات المدمجة والتنقل الخفيف",
+      "id": "internal_hero_readers_image",
+      "format": "image",
+      "required": false,
+      "value": null,
+      "placeholder": null,
+      "description": "يُفضّل PNG بخلفية شفافة بدون نصوص (1200×800 بكسل).",
+      "settings": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "label": "صورة بانر قسم الأجهزة بشاشة ملونة",
+      "id": "internal_hero_color_ink_image",
+      "format": "image",
+      "required": false,
+      "value": null,
+      "placeholder": null,
+      "description": "يُفضّل PNG بخلفية شفافة بدون نصوص (1200×800 بكسل).",
+      "settings": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
       "label": "صورة بانر قسم الحافظات والأغطية",
       "id": "internal_hero_cases_image",
       "format": "image",
@@ -613,6 +643,36 @@
       "value": null,
       "placeholder": null,
       "description": "يُفضّل PNG بخلفية شفافة بدون نصوص (1200×800 بكسل).",
+      "settings": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "label": "صورة بانر قسم أجهزة التحكم والتقليب عن بُعد",
+      "id": "internal_hero_controllers_image",
+      "format": "image",
+      "required": false,
+      "value": null,
+      "placeholder": null,
+      "description": "يُفضّل PNG بخلفية شفافة بدون نصوص (1200×800 بكسل).",
+      "settings": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "label": "صورة بانر قسم أدوات التركيز والإنتاجية",
+      "id": "internal_hero_focus_image",
+      "format": "image",
+      "required": false,
+      "value": null,
+      "placeholder": null,
+      "description": "تظهر لصفحات مؤقتات التركيز ومخططات المهام ودفاتر التنظيم. يُفضّل PNG بخلفية شفافة (1200×800 بكسل).",
       "settings": {
         "width": 1200,
         "height": 800

@@ -3,46 +3,69 @@ import type { CatalogFilterSectionId } from './catalogFilters';
 export type InternalHeroSection =
   | 'default'
   | 'devices'
+  | 'readers'
+  | 'color-ink'
   | 'cases'
   | 'stylus'
+  | 'controllers'
+  | 'focus'
   | 'bundles'
   | 'openbox'
   | 'business';
 
 export type InternalHeroBgStyle = 'lavender' | 'white' | 'purple-deep' | 'custom';
 
-export const DEFAULT_INTERNAL_HERO_IMAGE =
-  'https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp';
+export const DEFAULT_INTERNAL_HERO_IMAGE = '/banners/internal-default.png';
+export const DEFAULT_BUSINESS_HERO_IMAGE = '/banners/internal-business.png';
 
-export const DEFAULT_BUSINESS_HERO_IMAGE = '/banners/Code_Generated_Image.png';
-
-/** Detect transparent PNG cutout assets by URL extension. */
-export function isPngCutoutUrl(url?: string | null): boolean {
-  return Boolean(url && /\.png(\?|#|$)/i.test(url));
-}
+export const SECTION_DEFAULT_HERO_IMAGES: Record<InternalHeroSection, string> = {
+  default: '/banners/internal-default.png',
+  devices: '/banners/internal-devices.png',
+  readers: '/banners/internal-readers.png',
+  'color-ink': '/banners/internal-color-ink.png',
+  cases: '/banners/internal-cases.png',
+  stylus: '/banners/internal-stylus.png',
+  controllers: '/banners/internal-controllers.png',
+  focus: '/banners/internal-focus.png',
+  bundles: '/banners/internal-bundles.png',
+  openbox: '/banners/internal-openbox.png',
+  business: '/banners/internal-business.png',
+};
 
 const SECTION_IMAGE_SETTING_KEYS: Record<InternalHeroSection, string> = {
   default: 'internal_hero_default_image',
   devices: 'internal_hero_devices_image',
+  readers: 'internal_hero_readers_image',
+  'color-ink': 'internal_hero_color_ink_image',
   cases: 'internal_hero_cases_image',
   stylus: 'internal_hero_stylus_image',
+  controllers: 'internal_hero_controllers_image',
+  focus: 'internal_hero_focus_image',
   bundles: 'internal_hero_bundles_image',
   openbox: 'internal_hero_openbox_image',
   business: 'internal_hero_business_image',
 };
 
-const ROTATION_KEY_ORDER: InternalHeroSection[] = [
+const CATALOG_ROTATION_ORDER: InternalHeroSection[] = [
+  'default',
   'devices',
+  'color-ink',
+  'readers',
   'cases',
   'stylus',
+  'controllers',
+  'focus',
   'bundles',
   'openbox',
-  'default',
-  'business',
 ];
 
 function normalizeText(value?: string | null): string {
   return (value || '').trim().toLowerCase();
+}
+
+/** Detect transparent PNG cutout assets by URL extension. */
+export function isPngCutoutUrl(url?: string | null): boolean {
+  return Boolean(url && /\.png(\?|#|$)/i.test(url));
 }
 
 /** Extract string value from Salla dropdown settings (`'val'`, `{ value }`, or `[{ value }]`). */
@@ -78,9 +101,7 @@ export function resolveInternalHeroSection(options: {
 }): InternalHeroSection {
   const haystack = `${normalizeText(options.title)} ${normalizeText(options.pathname)}`;
 
-  if (
-    /open[\s-]?box|مفتوح(ة)?\s*الصندوق|فحص\s*المصنع/.test(haystack)
-  ) {
+  if (/open[\s-]?box|مفتوح(ة)?\s*الصندوق|فحص\s*المصنع/.test(haystack)) {
     return 'openbox';
   }
 
@@ -91,8 +112,38 @@ export function resolveInternalHeroSection(options: {
     return 'bundles';
   }
 
-  if (options.filterSection && options.filterSection !== 'default') {
-    return options.filterSection;
+  if (/تحكم|التحكم|ريموت|تقليب|controllers?|remotes?|turners?|c547979611/.test(haystack)) {
+    return 'controllers';
+  }
+
+  if (/تركيز|التركيز|موقت|مؤقت|مخططات|تنظيم|إنتاجية|focus|timers?|planners?|organizers?|productivity/.test(haystack)) {
+    return 'focus';
+  }
+
+  if (/ملونة|ملون|كاليدو|color|kaleido|c1609926589/.test(haystack)) {
+    return 'color-ink';
+  }
+
+  if (
+    options.filterSection === 'cases' ||
+    /حافظ|أغطي|غلاف|cases?|covers?|c783571317/.test(haystack)
+  ) {
+    return 'cases';
+  }
+
+  if (
+    options.filterSection === 'stylus' ||
+    /أقلام|قلم|رؤوس|stylus|nibs?|pens?|c723067992|c82199385/.test(haystack)
+  ) {
+    return 'stylus';
+  }
+
+  if (/قارئ|القراءة\s*والتنقل|صغيرة|palma|go\s*[67]|mono|أبيض\s*وأسود|readers?|compact/.test(haystack)) {
+    return 'readers';
+  }
+
+  if (options.filterSection === 'devices') {
+    return 'devices';
   }
 
   return 'default';
@@ -117,7 +168,7 @@ export function resolveInternalHeroMedia(options: {
   const showImage = settings.internal_hero_show_image !== false;
   const autoRotate = settings.internal_hero_auto_rotate === true;
   const categoryImg = readThemeImageUrl(options.categoryImage);
-  const fallback = options.fallbackImage || DEFAULT_INTERNAL_HERO_IMAGE;
+  const builtInDefault = options.fallbackImage || SECTION_DEFAULT_HERO_IMAGES[options.section] || DEFAULT_INTERNAL_HERO_IMAGE;
 
   if (categoryImg) {
     return {
@@ -130,33 +181,41 @@ export function resolveInternalHeroMedia(options: {
   }
 
   const sectionImage = readThemeImageUrl(settings[SECTION_IMAGE_SETTING_KEYS[options.section]]);
-  const defaultImage = readThemeImageUrl(settings.internal_hero_default_image);
-  const preferred = sectionImage || defaultImage || fallback;
+  const defaultOverride =
+    options.section === 'default'
+      ? readThemeImageUrl(settings.internal_hero_default_image)
+      : undefined;
+  const preferred = sectionImage || defaultOverride || builtInDefault;
 
-  const uploadedPool: string[] = [];
-  const seen = new Set<string>();
-
-  if (sectionImage) {
-    seen.add(sectionImage);
-    uploadedPool.push(sectionImage);
+  if (!autoRotate) {
+    return {
+      showImage,
+      primaryImage: preferred,
+      rotationPool: [preferred],
+      autoRotate: false,
+      isCustomUploaded: Boolean(sectionImage || defaultOverride),
+    };
   }
 
-  for (const key of ROTATION_KEY_ORDER) {
-    const candidate = readThemeImageUrl(settings[SECTION_IMAGE_SETTING_KEYS[key]]);
+  const rotationPool: string[] = [preferred];
+  const seen = new Set<string>([preferred]);
+
+  for (const key of CATALOG_ROTATION_ORDER) {
+    const candidate =
+      readThemeImageUrl(settings[SECTION_IMAGE_SETTING_KEYS[key]]) ||
+      SECTION_DEFAULT_HERO_IMAGES[key];
     if (candidate && !seen.has(candidate)) {
       seen.add(candidate);
-      uploadedPool.push(candidate);
+      rotationPool.push(candidate);
     }
   }
-
-  const rotationPool = autoRotate && uploadedPool.length > 1 ? uploadedPool : [preferred];
 
   return {
     showImage,
     primaryImage: rotationPool[0],
     rotationPool,
-    autoRotate: autoRotate && rotationPool.length > 1,
-    isCustomUploaded: Boolean(sectionImage || defaultImage),
+    autoRotate: rotationPool.length > 1,
+    isCustomUploaded: Boolean(sectionImage || defaultOverride),
   };
 }
 

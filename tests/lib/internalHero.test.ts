@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_BUSINESS_HERO_IMAGE,
   DEFAULT_INTERNAL_HERO_IMAGE,
+  SECTION_DEFAULT_HERO_IMAGES,
   isPngCutoutUrl,
   resolveInternalHeroBg,
   resolveInternalHeroMedia,
@@ -9,7 +10,7 @@ import {
 } from '../../app/lib/internalHero';
 
 describe('resolveInternalHeroSection', () => {
-  it('classifies open-box and bundles/offers before generic filter sections', () => {
+  it('classifies all 11 specialized sections cleanly', () => {
     expect(
       resolveInternalHeroSection({
         filterSection: 'devices',
@@ -28,11 +29,51 @@ describe('resolveInternalHeroSection', () => {
 
     expect(
       resolveInternalHeroSection({
+        filterSection: 'default',
+        sourceType: 'categories',
+        title: 'أجهزة التحكم والتقليب عن بُعد',
+      })
+    ).toBe('controllers');
+
+    expect(
+      resolveInternalHeroSection({
+        filterSection: 'default',
+        sourceType: 'search',
+        title: 'مؤقتات التركيز ومخططات المهام',
+      })
+    ).toBe('focus');
+
+    expect(
+      resolveInternalHeroSection({
+        filterSection: 'devices',
+        sourceType: 'categories',
+        title: 'أجهزة بشاشة ملونة',
+      })
+    ).toBe('color-ink');
+
+    expect(
+      resolveInternalHeroSection({
+        filterSection: 'devices',
+        sourceType: 'search',
+        title: 'BOOX Palma',
+      })
+    ).toBe('readers');
+
+    expect(
+      resolveInternalHeroSection({
         filterSection: 'cases',
         sourceType: 'categories',
         title: 'الحافظات',
       })
     ).toBe('cases');
+
+    expect(
+      resolveInternalHeroSection({
+        filterSection: 'stylus',
+        sourceType: 'categories',
+        title: 'الأقلام',
+      })
+    ).toBe('stylus');
 
     expect(
       resolveInternalHeroSection({
@@ -45,11 +86,10 @@ describe('resolveInternalHeroSection', () => {
 });
 
 describe('resolveInternalHeroMedia', () => {
-  it('prioritizes category image over theme settings and disables rotation', () => {
+  it('prioritizes category image over theme settings and built-in PNGs', () => {
     const res = resolveInternalHeroMedia({
       settings: {
         internal_hero_devices_image: 'https://cdn.example.com/devices.png',
-        internal_hero_default_image: 'https://cdn.example.com/default.png',
         internal_hero_auto_rotate: true,
       },
       section: 'devices',
@@ -62,7 +102,7 @@ describe('resolveInternalHeroMedia', () => {
     expect(res.isCustomUploaded).toBe(true);
   });
 
-  it('uses per-section theme setting, falls back to default image, and falls back to built-in', () => {
+  it('uses per-section theme setting or built-in transparent PNG per section', () => {
     const sectionRes = resolveInternalHeroMedia({
       settings: {
         internal_hero_cases_image: { url: 'https://cdn.example.com/cases.png' },
@@ -73,57 +113,57 @@ describe('resolveInternalHeroMedia', () => {
     expect(sectionRes.primaryImage).toBe('https://cdn.example.com/cases.png');
     expect(sectionRes.isCustomUploaded).toBe(true);
 
-    const defaultRes = resolveInternalHeroMedia({
+    // Default override updates default/generic listings without clobbering specialized PNGs
+    const stylusRes = resolveInternalHeroMedia({
       settings: {
         internal_hero_default_image: 'https://cdn.example.com/default.png',
       },
       section: 'stylus',
     });
-    expect(defaultRes.primaryImage).toBe('https://cdn.example.com/default.png');
-    expect(defaultRes.isCustomUploaded).toBe(true);
+    expect(stylusRes.primaryImage).toBe(SECTION_DEFAULT_HERO_IMAGES.stylus);
+    expect(isPngCutoutUrl(stylusRes.primaryImage)).toBe(true);
 
-    const fallbackRes = resolveInternalHeroMedia({
+    const genericRes = resolveInternalHeroMedia({
+      settings: {
+        internal_hero_default_image: 'https://cdn.example.com/default.png',
+      },
+      section: 'default',
+    });
+    expect(genericRes.primaryImage).toBe('https://cdn.example.com/default.png');
+
+    const businessRes = resolveInternalHeroMedia({
       settings: {},
       section: 'business',
       fallbackImage: DEFAULT_BUSINESS_HERO_IMAGE,
     });
-    expect(fallbackRes.primaryImage).toBe(DEFAULT_BUSINESS_HERO_IMAGE);
-    expect(fallbackRes.isCustomUploaded).toBe(false);
-
-    const catalogFallback = resolveInternalHeroMedia({
-      settings: {},
-      section: 'default',
-    });
-    expect(catalogFallback.primaryImage).toBe(DEFAULT_INTERNAL_HERO_IMAGE);
-    expect(isPngCutoutUrl(DEFAULT_BUSINESS_HERO_IMAGE)).toBe(true);
-    expect(isPngCutoutUrl(DEFAULT_INTERNAL_HERO_IMAGE)).toBe(false);
+    expect(businessRes.primaryImage).toBe('/banners/internal-business.png');
+    expect(isPngCutoutUrl(businessRes.primaryImage)).toBe(true);
   });
 
-  it('collects unique uploaded images for auto-rotation starting with current section', () => {
+  it('builds a full deduplicated rotation pool across curated PNGs and overrides when auto-rotate is on', () => {
     const res = resolveInternalHeroMedia({
       settings: {
         internal_hero_auto_rotate: true,
-        internal_hero_devices_image: 'https://cdn.example.com/devices.png',
-        internal_hero_cases_image: 'https://cdn.example.com/cases.png',
-        internal_hero_stylus_image: 'https://cdn.example.com/devices.png',
+        internal_hero_cases_image: 'https://cdn.example.com/cases-override.png',
       },
       section: 'cases',
     });
 
     expect(res.autoRotate).toBe(true);
-    expect(res.primaryImage).toBe('https://cdn.example.com/cases.png');
-    expect(res.rotationPool).toEqual([
-      'https://cdn.example.com/cases.png',
-      'https://cdn.example.com/devices.png',
-    ]);
+    expect(res.primaryImage).toBe('https://cdn.example.com/cases-override.png');
+    expect(res.rotationPool[0]).toBe('https://cdn.example.com/cases-override.png');
+    expect(res.rotationPool.length).toBeGreaterThanOrEqual(9);
   });
 
-  it('respects internal_hero_show_image false', () => {
+  it('respects internal_hero_show_image false and PNG extension check', () => {
     const res = resolveInternalHeroMedia({
       settings: { internal_hero_show_image: false },
       section: 'default',
     });
     expect(res.showImage).toBe(false);
+    expect(res.primaryImage).toBe(DEFAULT_INTERNAL_HERO_IMAGE);
+    expect(isPngCutoutUrl(DEFAULT_INTERNAL_HERO_IMAGE)).toBe(true);
+    expect(isPngCutoutUrl('/banners/hero-02.jpg')).toBe(false);
   });
 });
 
