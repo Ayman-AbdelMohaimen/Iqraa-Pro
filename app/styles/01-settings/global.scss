@@ -1,0 +1,145 @@
+/*
+ * Global SCSS Variables
+ * Note: CSS custom properties (--color-primary, etc.) should be defined
+ * in the consuming theme's CSS, not here. This allows each theme to customize colors.
+ */
+
+// SCSS Variables (for use within SCSS files)
+$main-color: var(--color-primary);
+$infinte-color: var(--infinte-color);
+$main-text-color: var(--main-text-color);
+
+/**
+ * Iqraa brand tokens — Brand Guidelines v0.9 (16 Nov 2026).
+ *
+ * Merchant settings: the engine writes the store's font and colour choices as
+ * inline custom properties on <html> (`applyTheme` / `themeCssVars` in
+ * twilight-theme-engine). An inline declaration beats every stylesheet rule,
+ * so nothing here may put `!important` on a value the merchant can set. The
+ * values below are the fallback a store gets when the merchant has not chosen
+ * a font or a colour yet.
+ *
+ * Typeface note: Hasan Aya / 29LT Bukra are supplied by the brand team. Until
+ * their webfont files land, PingARLT (loaded in __root.tsx) stays as the
+ * fallback so the storefront keeps rendering.
+ */
+:root {
+  /* Brand palette (Brand Guidelines v0.9) — locked so Salla Demo Store
+     inline color overrides on <html> cannot turn Iqraa surfaces blue. */
+  --iqraa-brand-primary: #8b1f8b;
+  --iqraa-brand-primary-deep: #6f1670;
+  --iqraa-brand-lavender: #efe4f6;
+  --iqraa-brand-lavender-soft: #f7f0f9;
+
+  /* Typeface fallback. The merchant's store font (inline on <html>) wins. */
+  --font-main: 'Hasan Aya', 'PingARLT', 'Dubai', 'Segoe UI', Tahoma, sans-serif;
+  --font-latin: '29LT Bukra', 'PingARLT', 'Segoe UI', Tahoma, sans-serif;
+
+  /* Engine-facing roles anchored to the Iqraa brand purple palette. */
+  --color-primary: #8b1f8b;
+  --color-primary-dark: #6f1670;
+  --color-primary-light: #efe4f6;
+  --color-primary-reverse: #ffffff;
+  --main-text-color: #2b1233;
+
+  /* Brand theme tokens locked to the official Iqraa palette. */
+  --iqraa-primary: #8b1f8b;
+  --iqraa-primary-deep: #6f1670;
+  --iqraa-lavender: #efe4f6;
+  --iqraa-lavender-soft: #f7f0f9;
+  --iqraa-topbar: #5e1e7c;
+  --iqraa-footer: #2b1233;
+
+  /* Neutrals and brand-only colours stay fixed: they are the theme's own
+     chrome, not the merchant's palette. */
+  --iqraa-ivory: #fbf9fc;
+  --iqraa-ink: #2b1233;
+  --iqraa-muted: #6b6473;
+  --iqraa-white: #ffffff;
+  --iqraa-border: #e9e2ed;
+  --iqraa-star: #f2a93b;
+  --iqraa-success: #1e7b3c;
+  --iqraa-success-bg: #e6f6ea;
+
+  /* Symbol-only colours, kept independent from the UI palette by the guide. */
+  --iqraa-symbol-purple: #694680;
+  --iqraa-symbol-lavender: #b8a4c7;
+  --iqraa-cover: #3d2d48;
+
+  /* Typography scale from the guide (web px): display 28–36, section 22–26,
+     body 16–18, supporting 14–16. */
+  --iqraa-type-display: clamp(1.75rem, 4vw, 2.25rem);
+  --iqraa-type-section: clamp(1.375rem, 2.5vw, 1.625rem);
+  --iqraa-type-body: 1rem;
+  --iqraa-type-support: 0.875rem;
+
+  /* Layout grid from the guide: 4 cols / 12px gap / 16px margin on mobile,
+     12 cols / 24px gap / 32px+ margin on desktop. */
+  --iqraa-container-pad: 16px;
+  --iqraa-grid-gap: 12px;
+
+  /* Design cards are noticeably rounded; matches the live store's .75rem. */
+  --s-radius: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --iqraa-container-pad: 32px;
+    --iqraa-grid-gap: 24px;
+  }
+}
+
+/* English content uses the Latin typeface, unless the merchant picked a font
+   (their inline --font-main on <html> still wins). */
+html[lang='en'] {
+  --font-main: var(--font-latin);
+}
+
+/* Override inline --color-primary injected onto <html> by Salla Demo/Preview
+   stores so every component & web component under <body> stays Iqraa purple. */
+body {
+  --color-primary: #8b1f8b;
+  --color-primary-dark: #6f1670;
+  --color-primary-light: #efe4f6;
+  --color-primary-reverse: #ffffff;
+  --iqraa-primary: #8b1f8b;
+  --iqraa-primary-deep: #6f1670;
+  --iqraa-lavender: #efe4f6;
+  --iqraa-lavender-soft: #f7f0f9;
+  --iqraa-topbar: #5e1e7c;
+  --iqraa-footer: #2b1233;
+}
+
+// Default CSS custom properties (can be overridden by consuming theme)
+:root {
+  // Twilight web components ship their own CSS and read only this token for the
+  // default corner radius; keep it equal to Tailwind's `rounded` for this theme.
+  --s-radius: 16px;
+  --infinte-color: #c9c9c9;
+  --main-text-color: #231f1e;
+  --main-text-color-dark: #2b2d34;
+  --color-text: #7c8082;
+  --bg-gray: #c6c7ce1a;
+  --color-grey: #f5f7f9;
+  --color-light-grey: #eeeeee;
+  
+  /* font-size */
+  --font-sm: 0.8685714286rem;
+  
+  /* plugins */
+  --mm-ocd-width: calc(100% - 51px);
+
+  /* The device's unsafe edges (notch / status bar, home indicator). In the Salla
+     app the engine writes the app's own insets (`mobile::ui.safearea`) to
+     `--app-safe-area-*`; in a browser they are unset and env() answers. Taking
+     the larger keeps one inset from being counted twice. */
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--app-safe-area-top, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--app-safe-area-bottom, 0px));
+  /* What is left for an element in the page flow: the app's insets are already
+     taken at the top by the header's status-bar strip (`.site-header__safe-area`)
+     and at the bottom by the body's padding (02-generic/common.scss), so only the
+     part env() asks for beyond them. env() in a browser; normally 0 in the app.
+     Fixed elements use `--safe-*`. */
+  --flow-safe-top: max(0px, env(safe-area-inset-top, 0px) - var(--app-safe-area-top, 0px));
+  --flow-safe-bottom: max(0px, env(safe-area-inset-bottom, 0px) - var(--app-safe-area-bottom, 0px));
+}

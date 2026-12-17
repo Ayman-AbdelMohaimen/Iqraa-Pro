@@ -1,0 +1,78 @@
+/*
+  Iqraa business solutions — compact purple CTA banner placed right above the
+  footer on home (`B2B section.png`). Markup: `app/components/home/BusinessSolutions.tsx`
+*/
+.s-block--business-solutions {
+  @extend %salla-container;
+  padding-block: 1.5rem 0.5rem;
+}
+
+.business-solutions {
+  &--compact {
+    padding: 0;
+    background: transparent;
+  }
+
+  &__cta {
+    @apply flex flex-col items-start gap-4 rounded-2xl px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6;
+    background: linear-gradient(115deg, #3c1252 0%, var(--iqraa-primary-deep) 52%, var(--iqraa-primary) 100%);
+  }
+
+  &__cta-main {
+    @apply flex items-center gap-4 min-w-0;
+  }
+
+  &__cta-icon {
+    @apply inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 text-xl text-white;
+  }
+
+  &__cta-text {
+    @apply flex flex-col gap-1 text-white sm:flex-row sm:items-center sm:gap-4;
+  }
+
+  &__cta-label {
+    @apply text-base font-extrabold text-white sm:text-lg whitespace-nowrap;
+  }
+
+  &__cta-note {
+    @apply text-sm text-white/85 leading-relaxed;
+
+    @media (min-width: 640px) {
+      border-inline-start: 1px solid rgba(255, 255, 255, 0.25);
+      padding-inline-start: 1rem;
+    }
+  }
+
+  &__cta-button {
+    @apply inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-white px-6 text-sm font-bold text-primary transition-colors hover:bg-[#faf5fd] hover:no-underline;
+
+    i {
+      @apply text-xs ltr:rotate-180;
+    }
+  }
+}
+
+/* One benefit: a lavender icon bubble beside its title and text. */
+.business-solution {
+  @apply flex items-start gap-3;
+
+  &__icon {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E6DCFA] text-primary;
+
+    i {
+      @apply text-xl;
+    }
+  }
+
+  &__body {
+    @apply min-w-0;
+  }
+
+  &__title {
+    @apply text-sm font-bold text-gray-900;
+  }
+
+  &__text {
+    @apply mt-1 text-xs leading-6 text-gray-500 sm:text-sm;
+  }
+}

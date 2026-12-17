@@ -1,0 +1,190 @@
+/*
+  When the page ends on a full-bleed block (`s-block--full-bg` — its own colour
+  band runs edge-to-edge and butts against the footer), drop the gap above the
+  footer. Trailing empty `<salla-hook>`s aren't the last block, so match the
+  last `<section>`, past up to two empty blocks.
+  The engine's reorder block sits after the rest in its own wrapper: when it has
+  products it is the last block, and keeps the gap.
+*/
+#main-content:has(
+    > section[class*='full-bg']:last-of-type,
+    > section[class*='full-bg']:nth-last-of-type(2) ~ section:empty:last-of-type,
+    > section[class*='full-bg']:nth-last-of-type(3) ~ section:empty:nth-last-of-type(2) ~ section:empty:last-of-type
+  ):not(:has(> #reorder-section > section:not(:empty))) + .store-footer {
+  margin-top: 0;
+}
+
+/* `Footer` (`@salla.sa/twilight-theme-engine/layout`) owns its own structure
+   and colors (including footer_is_dark) via Tailwind classNames in the
+   component itself now -- nothing left to add there. What's left here is
+   just the handful of pieces rendered by web components Footer has no markup
+   of its own for, which it explicitly leaves to the consuming theme. */
+.store-footer {
+  .social-link {
+    @apply flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 text-sm transition duration-300 hover:opacity-75;
+  }
+
+  /* The approved footer is always the deep brand purple, whatever the
+     `footer_is_dark` setting says. The mobile account sheet keeps its own
+     light presentation (`--sheet`). */
+  &:not(.store-footer--sheet) {
+    background-color: var(--iqraa-footer);
+    color: rgba(255, 255, 255, 0.78);
+
+    > .store-footer__inner {
+      background-color: transparent !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    .store-footer__desc,
+    .store-footer__contact-list a,
+    .store-footer__contacts a,
+    .store-footer__tax p,
+    .copyright-text {
+      color: rgba(255, 255, 255, 0.78) !important;
+    }
+
+    .store-footer__menu--stacked .s-menu-footer-item,
+    .store-footer__menu--inline .s-menu-footer-item,
+    .store-footer__platform-link {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .store-footer__menu--inline .s-menu-footer-item,
+    .store-footer__platform-links--inline .store-footer__platform-link {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .s-menu-footer-item:hover,
+    .store-footer__platform-link:hover {
+      color: #ffffff;
+    }
+
+    h3 {
+      color: #ffffff !important;
+    }
+
+    /* Full-colour mark → white, matching the official reverse variant. */
+    .store-footer__logo .iqraa-brand-logo__image {
+      filter: brightness(0) invert(1);
+    }
+
+    .social-link {
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+  }
+
+  /* Footer menu — `<salla-menu source="footer">` renders a bare
+     `.s-menu-footer-list` of `.s-menu-footer-item` anchors (no list markup).
+     Two presentations, picked by the modifier class `Footer` adds:
+       `--stacked` (columns layout) — a single vertical column, however many
+       links there are;
+       `--inline`  (centered layout) — a single pipe-separated row. */
+  &__menu {
+    @apply block;
+
+    &--stacked {
+      .s-menu-footer-list {
+        @apply block;
+      }
+
+      .s-menu-footer-item {
+        @apply block text-[15px] leading-snug text-gray-600;
+        margin-bottom: 0.625rem;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    &--inline {
+      .s-menu-footer-list {
+        @apply flex flex-wrap items-center justify-center gap-y-2;
+      }
+
+      .s-menu-footer-item {
+        @apply border-e border-gray-300 px-3 text-[15px] leading-none text-gray-600 mb-0;
+
+        &:first-child {
+          @apply ps-0;
+        }
+      }
+    }
+  }
+
+  .s-payments-list-item {
+    @apply w-16;
+  }
+
+  &__platform-list {
+    @apply m-0 list-none p-0;
+
+    li {
+      margin-bottom: 0.625rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &__platform-link {
+    @apply inline-block text-[15px] leading-snug text-gray-600 transition-colors;
+  }
+
+  &__platform-links--inline {
+    @apply flex flex-wrap items-center justify-center gap-y-2;
+
+    .store-footer__platform-link {
+      @apply border-e border-gray-300 px-3 text-[15px] leading-none;
+
+      &:last-child {
+        @apply border-e-0;
+      }
+    }
+  }
+
+  /* Official Iqraa wordmark. Sized here (not by the img width/height attrs)
+     so the mark keeps its aspect ratio at every breakpoint. */
+  &__logo .iqraa-brand-logo__image {
+    @apply h-11 w-auto max-w-[150px] object-contain;
+  }
+}
+
+/* Mobile: no page footer — its widgets live in the bottom bar's account sheet
+   (`MobileAccountSheet`, `.store-footer--sheet`). Same breakpoint as the bar.
+   Hidden with CSS rather than unmounted so the SSR'd footer (links, tax / SBC
+   details) stays in the document. Only the widgets are hidden: the
+   `footer:start` / `footer:end` hook output stays visible for apps. */
+@media (max-width: 767px) {
+  .store-footer:not(.store-footer--sheet) {
+    margin-top: 0;
+
+    > .store-footer__inner,
+    > .store-footer__bottom {
+      display: none;
+    }
+  }
+}
+
+/* `footer_is_dark` darkens `.s-menu-footer-item`'s own border/text too -- the
+   one piece of dark-mode handling still theme-owned, since the two menu
+   variants above are. */
+body.footer-is-dark .store-footer {
+  &__menu--stacked .s-menu-footer-item {
+    @apply text-white;
+  }
+
+  &__menu--inline .s-menu-footer-item {
+    @apply border-white/10 text-white;
+  }
+
+  /* The fullcolor mark's deep-purple paths vanish on a dark footer. Turn them
+     white instead of downloading a second SVG — matches the official reverse
+     variant (all-white paths) with zero extra bytes. */
+  &__logo .iqraa-brand-logo__image {
+    filter: brightness(0) invert(1);
+  }
+}

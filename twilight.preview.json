@@ -1,0 +1,568 @@
+{
+  "enabled": true,
+  "settings": {
+    "product_card_layout": "horizontal",
+    "product_card_img_ratio": "square",
+    "header_layout": "default",
+    "enable_more_menu": true,
+    "header_show_store_info": false,
+    "header_store_info_home_only": true,
+    "header_is_sticky": false,
+    "topnav_is_dark": true,
+    "important_links": true,
+    "squar_photo_bg_image_size": "cover",
+    "vertical_fixed_products": false,
+    "is_more_button_enabled": false,
+    "footer_is_dark": true,
+    "product_show_breadcrumbs": true,
+    "product_index_show_breadcrumbs": true,
+    "enable_add_product_toast": true,
+    "notify_when_available_in_card": true,
+    "sticky_add_to_cart": true,
+    "product_options_collapsible": true,
+    "show_tags": true,
+    "slider_background_size": "contain",
+    "imageZoom": true
+  },
+  "layout": [
+    {
+      "id": "b-d62e3b3ca262",
+      "path": "enhanced-slider",
+      "fields": {
+        "in_container": false,
+        "auto_play": true,
+        "position": 1,
+        "key": null,
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        },
+        "slides": [
+          {
+            "image": "/banners/hero-02.jpg",
+            "title": "حيث تبدأ المعرفة",
+            "description": "أجهزة القراءة الإلكترونية والكتابة الذكية — لتجربة أفضل في القراءة والدراسة والعمل.",
+            "btnname": "تسوّق الأجهزة الآن",
+            "en": {
+              "title": "Where Knowledge Begins",
+              "description": "E-ink readers and smart writing tablets for a calmer reading, study, and work experience.",
+              "btnname": "Shop Devices Now"
+            },
+            "url": "/latest-products",
+            "without_overlay": false,
+            "__hidden": ""
+          },
+          {
+            "image": "/banners/hero-04.jpg",
+            "title": "مجموعة BOOX الكاملة",
+            "description": "اختر المقاس والشاشة المناسبة لأسلوبك في القراءة وتدوين الملاحظات.",
+            "btnname": "تصفح جميع الأجهزة",
+            "en": {
+              "title": "The Complete BOOX Lineup",
+              "description": "Choose the screen size and display tailored to your reading and note-taking style.",
+              "btnname": "Browse All Devices"
+            },
+            "url": "/latest-products",
+            "without_overlay": false,
+            "__hidden": ""
+          },
+          {
+            "image": "/banners/hero-1.jpg",
+            "title": "قراءة مريحة أينما كنت",
+            "description": "أجهزة محمولة بحجم الجيب وشاشة حبر إلكتروني تحافظ على راحة عينيك.",
+            "btnname": "اكتشف الأجهزة المدمجة",
+            "en": {
+              "title": "Comfortable Reading Anywhere",
+              "description": "Pocket-sized portable readers with glare-free E Ink displays built for eye comfort.",
+              "btnname": "Explore Compact Readers"
+            },
+            "url": "/latest-products",
+            "without_overlay": false,
+            "__hidden": ""
+          },
+          {
+            "image": "/banners/hero-4.jpg",
+            "title": "باقات وعروض اقرأ",
+            "description": "أجهزة مع أقلام وحافظات وملحقات متكاملة بشحن مجاني وتقسيط ميسر.",
+            "btnname": "تصفح العروض",
+            "en": {
+              "title": "Iqraa Bundles & Offers",
+              "description": "Complete kits with stylus, covers, free shipping, and flexible installments.",
+              "btnname": "Browse Offers"
+            },
+            "url": "/offers",
+            "without_overlay": false,
+            "__hidden": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-feb35bc58b8d",
+      "path": "store-features",
+      "fields": {
+        "features": [
+          {
+            "icon": "sicon-truck",
+            "title": "شحن مجاني",
+            "description": "على الطلبات المؤهلة"
+          },
+          {
+            "icon": "sicon-shield-check",
+            "title": "ضمان رسمي",
+            "description": "من الوكيل"
+          },
+          {
+            "icon": "sicon-credit-card",
+            "title": "دفع آمن",
+            "description": "ومتعدد الوسائل"
+          },
+          {
+            "icon": "sicon-headset",
+            "title": "دعم فني عربي",
+            "description": "قبل وبعد الشراء"
+          }
+        ],
+        "position": 1,
+        "key": null,
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "b-f1ba05c103e0",
+      "path": "main-links",
+      "fields": {
+        "title": "تسوق حسب احتياجك",
+        "description": "اختر ما يناسب أسلوبك في القراءة والتعلم والعمل",
+        "en": {
+          "title": "Shop by Your Need",
+          "description": "Pick the right device for your reading, study, and work style"
+        },
+        "show_cats": false,
+        "show_controls": true,
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        },
+        "links": [
+          {
+            "title": "القراءة اليومية",
+            "description": "تجربة قراءة مريحة وصحية",
+            "en": {
+              "title": "Daily Reading",
+              "description": "Comfortable, eye-friendly reading"
+            },
+            "url": "/search?q=BOOX+Go+6"
+          },
+          {
+            "title": "الدراسة والبحث",
+            "description": "تدوين الملاحظات وقراءة المراجع",
+            "en": {
+              "title": "Study & Research",
+              "description": "Note-taking & academic PDFs"
+            },
+            "url": "/أجهزة-القراءة-والكتابة-بشاشة-كبيرة/c520732342"
+          },
+          {
+            "title": "العمل والإنتاجية",
+            "description": "تنظيم المهام وتعدد الاستخدامات",
+            "en": {
+              "title": "Work & Productivity",
+              "description": "Organize tasks & workflows"
+            },
+            "url": "/أجهزة-القراءة-والكتابة-بشاشة-ملونة/c1609926589"
+          },
+          {
+            "title": "التنقل والسفر",
+            "description": "أجهزة خفيفة بحجم الجيب",
+            "en": {
+              "title": "Travel & Commute",
+              "description": "Featherlight pocket-sized readers"
+            },
+            "url": "/search?q=BOOX+Palma"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-7a41c9e2d6f3",
+      "path": "device-showcase",
+      "fields": {
+        "key": "9f2b6c41-84aa-4d1e-b7c3-0e5a92d84b17",
+        "title": "أجهزة اقرأ",
+        "description": "أجهزة BOOX الأصلية — اختر مقاس الشاشة المناسب لك.",
+        "display_all_url": "/latest-products",
+        "cta_label": "إضافة إلى السلة",
+        "en": {
+          "title": "Iqraa Devices",
+          "description": "Official BOOX E-Ink devices — choose the screen size that fits you.",
+          "cta_label": "Add to cart"
+        },
+        "devices": [
+          {
+            "ar": {
+              "name": "بوكس نوت ماكس | BOOX Note Max",
+              "spec": "شاشة 13.3\""
+            },
+            "en": {
+              "name": "BOOX Note Max",
+              "spec": "13.3\" Display"
+            },
+            "name": "بوكس نوت ماكس | BOOX Note Max",
+            "image": "https://cdn.salla.sa/WZNRy/f424eb4c-632a-453c-bd23-deb14d2198c7-1000x1000-Z4pLbMoUXT0e0kYT5qNK6ggc6GyxOWgcTd6EtJEK.jpg",
+            "spec": "شاشة 13.3\"",
+            "price": 2433,
+            "rating": 4.9,
+            "reviews": 86,
+            "url": "/boox-note-max-13-3/p542829753",
+            "__hidden": "",
+            "badge": ""
+          },
+          {
+            "ar": {
+              "name": "تاب الترا سي برو | BOOX Tab Ultra C Pro",
+              "spec": "شاشة 10.3\" ملونة"
+            },
+            "en": {
+              "name": "BOOX Tab Ultra C Pro",
+              "spec": "10.3\" Color Display"
+            },
+            "name": "تاب الترا سي برو | BOOX Tab Ultra C Pro",
+            "image": "https://cdn.salla.sa/WZNRy/bnT0UNz6FoIsg1CBUuIE3KCq8AS5B8DWjGTcSi9U.jpg",
+            "spec": "شاشة 10.3\" ملونة",
+            "price": 2086,
+            "rating": 4.7,
+            "reviews": 64,
+            "url": "/boox-tab-ultra-c-pro-color/p2051099829",
+            "__hidden": ""
+          },
+          {
+            "ar": {
+              "name": "بووكس بالما 2 برو | BOOX Palma 2 Pro",
+              "spec": "شاشة 6.13\" ملونة"
+            },
+            "en": {
+              "name": "BOOX Palma 2 Pro",
+              "spec": "6.13\" Color Display"
+            },
+            "name": "بووكس بالما 2 برو | BOOX Palma 2 Pro",
+            "image": "https://cdn.salla.sa/WZNRy/41aefe65-2eb9-4a3b-a241-d448cdb97f92-1000x1000-jNAHmJD9Ki1X7cKOMPIyVA3N1gpd0Ifl2TiqeVog.jpg",
+            "spec": "شاشة 6.13\" ملونة",
+            "price": 1477.39,
+            "rating": 4.8,
+            "reviews": 53,
+            "url": "/boox-palma-2-pro/p484563874",
+            "__hidden": ""
+          },
+          {
+            "ar": {
+              "name": "بووكس قو 7 | BOOX GO 7",
+              "spec": "شاشة 7\""
+            },
+            "en": {
+              "name": "BOOX GO 7",
+              "spec": "7\" Display"
+            },
+            "name": "بووكس قو 7 | BOOX GO 7",
+            "image": "https://cdn.salla.sa/WZNRy/bfe83fb2-ca01-4664-b692-0fa9bbea5153-1000x1000-0ZELVvaOhc8ThQKPdUlq2XrO7y5R4LJq2qCn4Hv6.jpg",
+            "spec": "شاشة 7\"",
+            "price": 955.65,
+            "rating": 4.6,
+            "reviews": 42,
+            "url": "/boox-go-7-black/p1649236426",
+            "__hidden": ""
+          },
+          {
+            "ar": {
+              "name": "بووكس نوت اير 6 سي | BOOX Note Air6 C",
+              "spec": "شاشة 10.3\" ملونة"
+            },
+            "en": {
+              "name": "BOOX Note Air6 C",
+              "spec": "10.3\" Color Display"
+            },
+            "name": "بووكس نوت اير 6 سي | BOOX Note Air6 C",
+            "image": "https://cdn.files.salla.network/other/1935517889/720a8394-d7f2-4fc4-a396-5aeb3690b256-original.webp",
+            "spec": "شاشة 10.3\" ملونة",
+            "price": 2260,
+            "rating": 4.8,
+            "reviews": 120,
+            "url": "/search?q=BOOX+Note+Air",
+            "__hidden": ""
+          }
+        ],
+        "versions": null,
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        },
+        "position": 2
+      }
+    },
+    {
+      "id": "b-7d9c0f72432b",
+      "path": "custom-testimonials",
+      "fields": {
+        "key": "541cc423-90c7-4230-8a33-a0342cfde4ad",
+        "items": [
+          {
+            "ar": {
+              "text": "ممتاز... الشحنة جاءت بحالة ممتازة وفي وقت ممتاز."
+            },
+            "en": {
+              "name": "Osama Al-Amoudi",
+              "text": "Excellent... The shipment arrived in great condition and right on time."
+            },
+            "name": "أسامة العمودي",
+            "text": "ممتاز... الشحنة جاءت بحالة ممتازة وفي وقت ممتاز.",
+            "stars": 5,
+            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+            "__hidden": ""
+          },
+          {
+            "ar": {
+              "text": "الدعم الفني متعاون، والمنتج في اليد يبان فخم، والجهاز استعماله للكتابة جميل."
+            },
+            "en": {
+              "name": "Hudaifah",
+              "text": "Helpful support team, premium build quality in hand, and writing feels great."
+            },
+            "name": "حذيفة",
+            "text": "الدعم الفني متعاون، والمنتج في اليد يبان فخم، والجهاز استعماله للكتابة جميل.",
+            "stars": 5,
+            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+            "__hidden": ""
+          },
+          {
+            "ar": {
+              "text": "أجهزة وخدمات ممتازة وتوصيل سريع، شكراً لكم."
+            },
+            "en": {
+              "name": "Yazeed Al-Subhi",
+              "text": "Great devices, excellent service, and fast delivery. Thank you!"
+            },
+            "name": "يزيد بن زكي الصبحي",
+            "text": "أجهزة وخدمات ممتازة وتوصيل سريع، شكراً لكم.",
+            "stars": 5,
+            "avatar": "https://cdn.salla.sa/customer_profiles/LLzSG6KlVcv873h57kEJ9ZzbhqRIzcqtjMz9Gjca.jpg",
+            "__hidden": ""
+          },
+          {
+            "ar": {
+              "text": "رهيبين بالتعامل والجهاز رهيب وجديد."
+            },
+            "en": {
+              "name": "Abdullah Al-Qarni",
+              "text": "Awesome customer service and the device is brand-new and amazing."
+            },
+            "name": "عبدالله القرني",
+            "text": "رهيبين بالتعامل والجهاز رهيب وجديد.",
+            "stars": 5,
+            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+            "__hidden": ""
+          }
+        ],
+        "versions": null,
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        },
+        "ar": {
+          "title": "آراء العملاء",
+          "description": "تجارب حقيقية لعملاء متجر اقرأ"
+        },
+        "en": {
+          "title": "Customer Reviews",
+          "description": "Real experiences from Iqraa store customers"
+        },
+        "title": "آراء العملاء",
+        "description": "تجارب حقيقية لعملاء متجر اقرأ"
+      }
+    },
+    {
+      "id": "b-0131ebaed507",
+      "path": "blog",
+      "fields": {
+        "ar": {
+          "title": "من المدونة",
+          "description": "مقالات ونصائح حول القراءة الرقمية وأجهزة الحبر الإلكتروني"
+        },
+        "en": {
+          "title": "From the Blog",
+          "description": "Guides and tips on digital reading and E Ink tablets"
+        },
+        "key": "f3372a16-2ec0-4345-b03f-867f443f628e",
+        "posts": [
+          {
+            "id": "-/a-iqraa-choose-device",
+            "title": "كيف تختار جهاز القراءة الإلكتروني المناسب؟",
+            "promotion_title": "دليلك لاختيار جهاز BOOX المناسب لقراءتك",
+            "body": "<p>اختيار جهاز القراءة الإلكتروني يعتمد على طريقة استخدامك: إن كنت تقرأ الكتب والملفات الطويلة فركّز على مقاس الشاشة الكبير، وإن كنت تقرأ في التنقل فالأجهزة المتوسطة والجيبية أخفّ وأسهل.</p><p>بعد المقاس، انظر إلى دقة الشاشة (PPI) والإضاءة الأمامية ومدة البطارية، ثم إلى دعم القلم إن كنت تدوّن ملاحظاتك على الهامش.</p>",
+            "summary": "من حجم الشاشة إلى مدة البطارية، تعرّف على أهم المعايير قبل شراء جهاز القراءة.",
+            "en": {
+              "title": "How to Choose the Right E-Reader?",
+              "promotion_title": "Your guide to picking the right BOOX device",
+              "body": "<p>Choosing an e-reader starts with how you read: large screens excel for PDFs and academic books, while compact devices fit effortlessly on your commute.</p><p>Consider resolution (PPI), front-light warmth, battery life, and stylus support if you annotate margins.</p>",
+              "summary": "From screen size to battery life, learn the key factors before buying."
+            },
+            "image": {
+              "url": "https://cdn.salla.sa/WZNRy/e4d7bb4e-afb7-4c8d-aa5d-d060362ea240-500x500-a6mvtpuxbJ0CRsSxPMNbFdXl45sCasJsJpRKo6SY.jpg",
+              "alt": "كيف تختار جهاز القراءة الإلكتروني المناسب؟"
+            },
+            "thumbnail": "https://cdn.salla.sa/WZNRy/e4d7bb4e-afb7-4c8d-aa5d-d060362ea240-500x500-a6mvtpuxbJ0CRsSxPMNbFdXl45sCasJsJpRKo6SY.jpg",
+            "has_image": true,
+            "created_at": {
+              "year": 2024,
+              "month": 12,
+              "day": 31,
+              "dayOfWeek": 2,
+              "dayOfYear": 366,
+              "hour": 11,
+              "minute": 39,
+              "second": 22,
+              "micro": 0,
+              "timestamp": 1735634362,
+              "formatted": "2024-12-31 11:39:22",
+              "timezone": "<object>"
+            },
+            "url": "/blog",
+            "author": {
+              "name": "Demo Store",
+              "url": "/blog"
+            },
+            "tags": [],
+            "likes_count": 0,
+            "comments_count": 0
+          },
+          {
+            "id": "-/a-iqraa-color-eink",
+            "title": "شاشة الحبر الإلكتروني الملونة: لمن تناسب؟",
+            "promotion_title": "متى تحتاج شاشة ملونة فعلًا؟",
+            "body": "<p>شاشات الحبر الإلكتروني الملونة مناسبة للكتب المصورة والقصص والأغلفة والملاحظات الملوّنة، مع بقاء ميزة الحبر الإلكتروني الأساسية: قراءة مريحة للعين واستهلاك بطارية منخفض.</p><p>إذا كانت قراءتك في الغالب نصوصًا طويلة باللونين الأبيض والأسود، فالشاشة أحادية اللون تعطيك تباينًا أعلى ووضوحًا أكبر للنص.</p>",
+            "summary": "الملوّنة ممتعة للكتب المصورة والملاحظات، لكنها ليست الخيار الأول لكل قارئ.",
+            "en": {
+              "title": "Color E Ink Screens: Who Are They For?",
+              "promotion_title": "When do you actually need a color display?",
+              "body": "<p>Color E Ink displays shine with illustrated books, charts, and color-coded study notes while remaining gentle on your eyes.</p><p>If you mostly read long black-and-white text, monochrome Carta panels deliver even higher crispness and contrast.</p>",
+              "summary": "Color E Ink is ideal for diagrams and notes, though monochrome remains king for text."
+            },
+            "image": {
+              "url": "https://cdn.salla.sa/WZNRy/e54bc2cc-b40d-4a05-a876-e870fba7f77b-500x500-wuB558KPDcwKNsrgIiyghqPODphELK1HUTA9nXB2.jpg",
+              "alt": "شاشة الحبر الإلكتروني الملونة: لمن تناسب؟"
+            },
+            "thumbnail": "https://cdn.salla.sa/WZNRy/e54bc2cc-b40d-4a05-a876-e870fba7f77b-500x500-wuB558KPDcwKNsrgIiyghqPODphELK1HUTA9nXB2.jpg",
+            "has_image": true,
+            "created_at": {
+              "year": 2024,
+              "month": 12,
+              "day": 31,
+              "dayOfWeek": 2,
+              "dayOfYear": 366,
+              "hour": 11,
+              "minute": 31,
+              "second": 17,
+              "micro": 0,
+              "timestamp": 1735633877,
+              "formatted": "2024-12-31 11:31:17",
+              "timezone": "<object>"
+            },
+            "url": "/blog",
+            "author": {
+              "name": "Demo Store",
+              "url": "/blog"
+            },
+            "tags": [],
+            "likes_count": 0,
+            "comments_count": 0
+          },
+          {
+            "id": "-/a-iqraa-accessories-guide",
+            "title": "ملحقات جهاز BOOX: ماذا تضيف مع جهازك؟",
+            "promotion_title": "القلم والحافظة والريموت",
+            "body": "<p>القلم يفتح لك باب التدوين والتظليل داخل الكتب، والحافظة تحمي الشاشة أثناء التنقل، أما أجهزة التحكم فتجعل تقليب الصفحات أسهل عند القراءة في وضع الاسترخاء.</p><p>اختر الملحقات المتوافقة مع سلسلة جهازك: Note و Tab و GO و Palma لكل منها حافظاتها وأقلامها الخاصة.</p>",
+            "summary": "ثلاثة ملحقات تصنع فرقًا حقيقيًا في تجربة القراءة والكتابة.",
+            "en": {
+              "title": "BOOX Accessories: What Should You Add?",
+              "promotion_title": "Stylus, magnetic covers, and remotes",
+              "body": "<p>A stylus unlocks margin notes and highlighting, a folio cover protects your screen on the go, and a Bluetooth remote makes hands-free reading effortless.</p>",
+              "summary": "Three accessories that transform your daily reading and writing workflow."
+            },
+            "image": {
+              "url": "https://cdn.salla.sa/WZNRy/070efc43-c38e-4091-bcbc-d362f9317535-500x500-ImgpICR0OMgGoLViB7rzIws9EStENQMa2Ukjlzaw.jpg",
+              "alt": "ملحقات جهاز BOOX: ماذا تضيف مع جهازك؟"
+            },
+            "thumbnail": "https://cdn.salla.sa/WZNRy/070efc43-c38e-4091-bcbc-d362f9317535-500x500-ImgpICR0OMgGoLViB7rzIws9EStENQMa2Ukjlzaw.jpg",
+            "has_image": true,
+            "created_at": {
+              "year": 2024,
+              "month": 11,
+              "day": 7,
+              "dayOfWeek": 4,
+              "dayOfYear": 312,
+              "hour": 17,
+              "minute": 38,
+              "second": 5,
+              "micro": 0,
+              "timestamp": 1730990285,
+              "formatted": "2024-11-07 17:38:05",
+              "timezone": "<object>"
+            },
+            "url": "/blog",
+            "author": {
+              "name": "Demo Store",
+              "url": "/blog"
+            },
+            "tags": [],
+            "likes_count": 0,
+            "comments_count": 0
+          }
+        ],
+        "versions": null,
+        "background_color": "#f9fafb",
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        },
+        "title": "من المدونة",
+        "description": "مقالات ونصائح حول القراءة الرقمية وأجهزة الحبر الإلكتروني"
+      }
+    },
+    {
+      "id": "b-newsletter",
+      "path": "newsletter",
+      "fields": {
+        "title": "كن أول من يعرف بالعروض الجديدة",
+        "description": "اشترك في نشرتنا البريدية لتصلك أحدث الأجهزة والعروض والمقالات.",
+        "en": {
+          "title": "Be the first to know about new offers",
+          "description": "Subscribe to our newsletter for the latest E Ink devices, deals, and guides."
+        }
+      }
+    },
+    {
+      "id": "b-2e58a4c71d09",
+      "path": "business-solutions",
+      "fields": {
+        "key": "b73d5e08-1c96-4f2a-8d47-6a0e9b1c53fa",
+        "cta_title": "حلول الأعمال من اقرأ",
+        "cta_note": "توريد للأفراد والشركات والجامعات بأسعار خاصة وفاتورة ضريبية معتمدة",
+        "cta_label": "اطلب عرض سعر",
+        "en": {
+          "cta_title": "Iqraa Business Solutions",
+          "cta_note": "Bulk supply for individuals, companies, and universities with certified tax invoices",
+          "cta_label": "Request a quote"
+        },
+        "cta_url": "/business",
+        "position": 1,
+        "versions": null,
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        }
+      }
+    }
+  ]
+}

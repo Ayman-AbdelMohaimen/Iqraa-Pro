@@ -1,0 +1,145 @@
+/* =========================================================================
+   Product metadata / specs — the engine `<salla-metadata>` renders flat
+   `.s-metadata-box` groups; `ProductMetadata` (app/components/product) makes
+   each one a collapsible accordion by toggling `.is-open` on the box.
+   ========================================================================= */
+
+.product-metadata {
+  .s-metadata-wrapper {
+    @apply block;
+  }
+
+  .s-metadata-box {
+    @apply mb-0;
+  }
+
+  /* header — the click target. `justify-between` puts the name on the
+     inline-start side and the +/− affordance on the inline-end side. */
+  .s-metadata-box-header {
+    @apply flex cursor-pointer select-none items-center justify-between gap-3 py-4 text-base font-bold mb-0;
+    color: #1f2937;
+
+    /* drop the engine's leading list icon */
+    i {
+      @apply hidden;
+    }
+
+    &::after {
+      content: '+';
+      @apply grid h-5 w-5 shrink-0 place-items-center text-lg font-normal leading-none text-gray-400;
+    }
+  }
+
+  .s-metadata-box.is-open > .s-metadata-box-header {
+    @apply border-b border-gray-200;
+
+    &::after {
+      content: '\2212'; /* minus sign */
+    }
+  }
+
+  .s-metadata-row{
+    @apply mb-0;
+  }
+
+  /* rows — collapsed unless the box is open */
+  .s-metadata-box-header ~ .s-metadata-row {
+    display: none;
+  }
+
+  .s-metadata-box.is-open > .s-metadata-row {
+    @apply flex items-center justify-between gap-4 px-2 py-3 text-sm;
+
+    &:nth-child(even) {
+      background: #fafafa;
+    }
+  }
+
+  .s-metadata-row-name {
+    @apply m-0 shrink-0 text-gray-400;
+  }
+
+  .s-metadata-row-value {
+    @apply m-0 text-end text-gray-700;
+
+    a {
+      @apply text-primary underline;
+    }
+  }
+}
+
+/* PDP buy-box quick specs: compact chips, no accordion chrome. */
+.pdp-quick-specs {
+  margin: 1rem 0 1.25rem;
+
+  .product-metadata .s-metadata-box-header {
+    display: none;
+  }
+
+  .product-metadata .s-metadata-box-header ~ .s-metadata-row,
+  .product-metadata .s-metadata-box.is-open > .s-metadata-row {
+    display: flex !important;
+  }
+
+  .product-metadata .s-metadata-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .product-metadata .s-metadata-box {
+    display: contents;
+  }
+
+  .product-metadata .s-metadata-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding: 0.7rem 0.85rem !important;
+    border: 1px solid #ece3f1;
+    border-radius: 0.75rem;
+    background: #fbf8fd !important;
+  }
+
+  .product-metadata .s-metadata-row-name {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--iqraa-muted);
+  }
+
+  .product-metadata .s-metadata-row-value {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--iqraa-ink);
+    text-align: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .pdp-quick-specs {
+    .product-metadata .s-metadata-wrapper {
+      display: block;
+    }
+
+    .product-metadata .s-metadata-box {
+      display: block;
+    }
+
+    .product-metadata .s-metadata-box-header {
+      display: flex;
+    }
+
+    .product-metadata .s-metadata-box-header ~ .s-metadata-row {
+      display: none !important;
+    }
+
+    .product-metadata .s-metadata-box.is-open > .s-metadata-row {
+      display: flex !important;
+      flex-direction: row;
+      align-items: center;
+      border: 0;
+      border-radius: 0;
+      background: transparent !important;
+    }
+  }
+}
