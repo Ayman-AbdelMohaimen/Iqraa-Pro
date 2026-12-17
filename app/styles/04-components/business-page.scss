@@ -265,44 +265,152 @@
 
   /* 6. Quote Form */
   .business-quote-section {
-    @apply mt-16 pt-10;
+    @apply mt-14 px-4 py-10;
+    background: linear-gradient(180deg, #f6f0fb 0%, #f9f6fc 100%);
   }
 
-  .business-quote-container {
+  .b2b-quote-card {
     @extend %salla-container;
-    @apply max-w-4xl bg-gradient-to-br from-white to-iqraa-ivory p-6 sm:p-10 rounded-3xl border border-iqraa-lavender shadow-xl;
+    @apply max-w-4xl rounded-3xl border border-[#ece0f4] bg-white p-6 sm:p-9;
+    box-shadow: 0 10px 30px rgba(94, 30, 124, 0.06);
+
+    &__header {
+      @apply mb-7 text-start;
+    }
+
+    &__title {
+      @apply flex items-center gap-2.5 text-xl sm:text-2xl font-black text-iqraa-ink mb-1.5;
+    }
+
+    &__title-icon {
+      @apply inline-flex items-center justify-center text-iqraa-primary;
+    }
+
+    &__desc {
+      @apply text-xs sm:text-sm text-gray-500;
+    }
+
+    select {
+      font-size: 0.875rem !important;
+      line-height: 1.45;
+      min-height: 2.85rem;
+      height: auto;
+    }
   }
 
-  .business-quote-header {
-    @apply mb-8;
-
-    .business-quote-title {
-      @apply text-2xl sm:text-3xl font-black text-iqraa-ink mb-2;
-    }
-
-    .business-quote-desc {
-      @apply text-sm text-gray-600;
-    }
+  .b2b-req {
+    @apply text-rose-500 font-bold;
   }
 
   .b2b-form-grid {
-    @apply grid grid-cols-1 sm:grid-cols-2 gap-4 text-right;
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-4 text-start;
   }
 
   .b2b-form-group {
     @apply flex flex-col gap-1.5;
 
     label {
-      @apply text-xs font-bold text-gray-700;
+      @apply text-xs sm:text-sm font-bold text-iqraa-ink;
+    }
+  }
+
+  .b2b-input-wrap {
+    @apply relative flex items-center;
+
+    input,
+    select {
+      @apply w-full rounded-xl border border-[#e3d6ec] bg-white py-2.5 text-sm text-gray-800 transition-colors focus:border-iqraa-primary focus:outline-none focus:ring-0;
+      padding-inline-start: 2.5rem;
+      padding-inline-end: 1rem;
     }
 
-    input, select, textarea {
-      @apply w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-xs sm:text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-iqraa-primary focus:border-transparent transition-all;
+    select {
+      padding-inline-end: 2.25rem;
+    }
+  }
+
+  .b2b-input-icon {
+    @apply pointer-events-none absolute inset-y-0 start-3.5 flex items-center text-iqraa-primary;
+  }
+
+  .b2b-products-block {
+    @apply mt-6 text-start;
+  }
+
+  .b2b-block-heading {
+    @apply mb-3 flex items-center gap-2 text-sm font-bold text-iqraa-ink;
+
+    &__icon {
+      @apply inline-flex items-center text-iqraa-primary;
+    }
+  }
+
+  .b2b-product-rows {
+    @apply flex flex-col gap-3;
+  }
+
+  .b2b-product-row {
+    @apply grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] items-end gap-3;
+
+    &__select-col select {
+      @apply w-full rounded-xl border border-[#e3d6ec] bg-white py-2.5 text-sm text-gray-800 focus:border-iqraa-primary focus:outline-none;
+      padding-inline-start: 0.9rem;
+      padding-inline-end: 2.25rem;
+    }
+
+    &__qty-col {
+      @apply flex flex-col gap-1;
+    }
+
+    &__qty-label {
+      @apply text-xs font-bold text-iqraa-ink text-center;
+    }
+  }
+
+  .b2b-qty-box {
+    @apply inline-flex items-center justify-between gap-2.5 rounded-xl border border-[#e3d6ec] bg-white px-2.5 py-1.5;
+    min-height: 2.85rem;
+  }
+
+  .b2b-qty-stepper {
+    @apply inline-flex items-center gap-1 rounded-full border border-[#d7c3e6] bg-[#faf7fc] px-1.5 py-0.5;
+
+    button {
+      @apply inline-flex h-6 w-6 items-center justify-center rounded-full text-sm font-bold text-iqraa-ink transition-colors hover:bg-iqraa-lavender-soft hover:text-iqraa-primary;
+    }
+
+    input {
+      @apply w-11 border-0 bg-transparent p-0 text-center text-sm font-bold text-iqraa-ink focus:outline-none focus:ring-0;
+    }
+  }
+
+  .b2b-row-delete {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-iqraa-primary transition-colors hover:bg-rose-50 hover:text-rose-600;
+  }
+
+  .b2b-add-row-wrap {
+    @apply mt-3 flex justify-end;
+  }
+
+  .b2b-add-product-btn {
+    @apply inline-flex items-center gap-1.5 rounded-xl border border-iqraa-primary bg-white px-4 py-2 text-xs sm:text-sm font-bold text-iqraa-primary transition-colors hover:bg-iqraa-lavender-soft;
+  }
+
+  .b2b-notes-block {
+    @apply mt-6 text-start;
+
+    textarea {
+      @apply w-full rounded-xl border border-[#e3d6ec] bg-white px-4 py-3 text-sm text-gray-800 transition-colors focus:border-iqraa-primary focus:outline-none focus:ring-0;
     }
   }
 
   .b2b-form-actions {
-    @apply flex flex-wrap items-center justify-center gap-4 mt-8;
+    @apply flex items-center justify-center mt-7;
+  }
+
+  .b2b-submit-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-10 py-3 text-sm font-bold text-white transition-opacity hover:opacity-95 cursor-pointer;
+    background: linear-gradient(135deg, var(--iqraa-primary) 0%, var(--iqraa-deep) 100%);
   }
 
   .b2b-success-box {
